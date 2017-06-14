@@ -30,6 +30,16 @@ It should build the entire Bindaas repository. The artifacts generated are store
 ## Step 3. Setup Eclipse
 Bindaas has been developed exclusively using Eclipse IDE. Although, it may be possible to develop Bindaas plugins using other IDE(s) it hasn't been tried. 
 >Eclipse is a powerful and feature rich IDE for Java with native support for developing OSGi applications. This section documents steps required to setup eclipse for developing Bindaas based plugins. 
-Eclipse can be downloaded from eclipse.org. Version greater than or equal to 4.0.0 is required. Additionally, since Bindaas heavily relies on Spring Framework, it is advisable to install Spring plugin in eclipse using their update site
+Eclipse can be downloaded from [eclipse.org](eclipse.org)eclipse.org. Version greater than or equal to 4.0.0 is required. Alternatively, since Bindaas heavily relies on Spring Framework, you could install the Spring Tool Suite, Eclipse based IDE, from [here](https://spring.io/tools/sts)
+**Confirm that the Java Runtime Environment is set to use JDK 8**  
+**Configure the Target Runtime Environment** : The following [screencast](https://youtu.be/NNSaZqSUB8Q) describes the process of setting-up OSGi Target Runtime Environment and creating a new run configuration.
+**List of directories to include in Target Runtime Environment** 
+* source/maven/master/dist/bundles/system
+* source/maven/master/dist/bundles/third-party
+* source/maven/master/dist/bin
 
-[Landing Page](https://user-images.githubusercontent.com/8442831/27154119-df78d008-5121-11e7-8fa1-d0ca7ee3ee04.png)
+## Step 4. Verify Setup
+To verify everything is setup correctly visit the following url in your web-browser  
+`http://localhost:8080/dashboard/`  
+This would take you to the Bindaas Landing Page
+![Landing Page](https://user-images.githubusercontent.com/8442831/27154119-df78d008-5121-11e7-8fa1-d0ca7ee3ee04.png)
