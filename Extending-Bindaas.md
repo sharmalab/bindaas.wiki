@@ -2,7 +2,7 @@ Bindaas is highly extensible and gives developers the ability to interface with 
 
 ## Checkout Source Code
 The source code of Bindaas is hosted and managed on github. Use the following command to clone the Bindaas repository :
-`git clone https://github.com/sharmalab/bindaas.git
+`git clone https://github.com/sharmalab/bindaas.git`
 **Directory Structure**
 The directory structure of Bindaas source tree is shown below :
 ![](https://user-images.githubusercontent.com/8442831/27153412-5250eb2c-511f-11e7-9d9f-53cb8a4270de.png)
