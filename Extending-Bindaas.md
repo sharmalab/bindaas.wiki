@@ -22,7 +22,7 @@ The source code of Bindaas is hosted and managed on github. Use the following co
 
 Compile the source code using maven:  
 ```
-$ cd $BINDAAS_HOME/source/maven/master
+$ cd $BINDAAS_HOME
 $ mvn clean install
 ```
 It should build the entire Bindaas repository. The artifacts generated are stored in target directory of respective maven projects found under master.
