@@ -15,3 +15,6 @@ Bindaas supports [sort](https://docs.mongodb.com/manual/reference/method/cursor.
 Here, the results are first sorted in descending order of the property qty, and then ascending order of _id.
 
 More information on sort can be found [at the Mongo documentation](https://docs.mongodb.com/manual/reference/method/cursor.sort/).
+
+
+It also supports comparison query operators such as [$gt](https://docs.mongodb.com/manual/reference/operator/query/gt/) as shown above.
