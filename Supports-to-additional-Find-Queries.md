@@ -24,6 +24,7 @@ Bindaas also supports comparison query operators such as [$gt](https://docs.mong
 
 # Element Query Operators
 Bindaas supports the [element](https://docs.mongodb.com/manual/reference/operator/query-element/) query operators, $exists and $type.
+
 > {
 "_operation" : "find" ,
 "_operation_args" : {
@@ -32,4 +33,18 @@ Bindaas supports the [element](https://docs.mongodb.com/manual/reference/operato
 "skip" : 0,
 "limit" : 1000
 }
-}  
+}
+
+The above query returns the documents where the property 'qty' exists.
+
+> {
+"_operation" : "find" ,
+"_operation_args" : {
+"query" : {'qty': { $type: double }} ,
+"fields" :{},
+"skip" : 0,
+"limit" : 1000
+}
+}      
+
+The above query returns the documents where the property 'qty' consists of a value type of double.  
