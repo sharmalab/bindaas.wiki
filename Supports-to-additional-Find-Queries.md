@@ -1,4 +1,5 @@
-Sort:
+# Sort
+
 Bindaas supports [sort](https://docs.mongodb.com/manual/reference/method/cursor.sort/) option.
 
 > {
@@ -17,4 +18,5 @@ Here, the results are first sorted in descending order of the property qty, and 
 More information on sort can be found [at the Mongo documentation](https://docs.mongodb.com/manual/reference/method/cursor.sort/).
 
 
-It also supports comparison query operators such as [$gt](https://docs.mongodb.com/manual/reference/operator/query/gt/) as shown above.
+# Comparison Query Operators
+Bindaas also supports comparison query operators such as [$gt](https://docs.mongodb.com/manual/reference/operator/query/gt/) as shown above.
