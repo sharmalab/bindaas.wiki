@@ -24,7 +24,7 @@ Bindaas also supports comparison query operators such as [$gt](https://docs.mong
 
 # Element Query Operators
 Bindaas supports the [element](https://docs.mongodb.com/manual/reference/operator/query-element/) query operators, $exists and $type.
-{
+> {
 "_operation" : "find" ,
 "_operation_args" : {
 "query" : {'qty': { $exists: true }} ,
