@@ -20,3 +20,16 @@ More information on sort can be found [at the Mongo documentation](https://docs.
 
 # Comparison Query Operators
 Bindaas also supports comparison query operators such as [$gt](https://docs.mongodb.com/manual/reference/operator/query/gt/) as shown above.
+
+
+# Element Query Operators
+Bindaas supports the [element](https://docs.mongodb.com/manual/reference/operator/query-element/) query operators, $exists and $type.
+{
+"_operation" : "find" ,
+"_operation_args" : {
+"query" : {'qty': { $exists: true }} ,
+"fields" :{},
+"skip" : 0,
+"limit" : 1000
+}
+}  
