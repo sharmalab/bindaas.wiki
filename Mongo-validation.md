@@ -108,3 +108,5 @@ name, status, phone
 "Pabass", "Incomplete", "333"  <---- output: "{ "count" : 2}" // Succeed
 
 
+
+Please note that for the JSON validation to be successful, the schema needs to be defined at the time when the collection was created. Bindaas currently does not provide a mechanism to impose validation to an existing collection that was created without such constructs in place. We have tested a [json-schema-validator](https://github.com/java-json-tools/json-schema-validator) to support such validations into existing collections. However, this is not implemented in Bindaas, as we did not find the usecase convincing or important for Bindaas Mongo query, to depend on this yet another library.
