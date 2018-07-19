@@ -32,9 +32,9 @@ The above query returns the documents where the property 'qty' exists.
 
 The above query returns the documents where the property 'qty' consists of a value type of double.  
 
-# Regular Expressions ($regex)
+# Regular Expressions
 
-Bindaas supports regular expressions, as shown below.
+Bindaas supports regular expressions [($regex)](https://docs.mongodb.com/manual/reference/operator/query/regex/#op._S_regex), as shown below.
 > {
 	"_operation" : "find" ,
 	"_operation_args" : {
@@ -47,7 +47,6 @@ Bindaas supports regular expressions, as shown below.
 }
                    
 
-For more information on using regular expressions in your mongo query, please refer to the [documentation](https://docs.mongodb.com/manual/reference/operator/query/regex/#op._S_regex).
 
 
 # Projection Operators
