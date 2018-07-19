@@ -4,7 +4,7 @@ Bindaas 3.0 provides a set of features and bug fixes to Bindaas-2.x.
 - [Support updates](https://github.com/sharmalab/bindaas/wiki/Updates-to-Mongo-Documents).
 - [Support various queries:
 $regex, $exists, $sort, $distinct, and tested support for other operators such as $ge](https://github.com/sharmalab/bindaas/wiki/Supports-to-additional-Find-Queries).
-- Support execution of the POST/PUT queries with validation - upgraded the CSV validation to the latest version and exploited the validation feature available since Mongo 3.6 for JSON validation.
+- [Support execution of the POST/PUT queries with validation](https://github.com/sharmalab/bindaas/wiki/Mongo-validation).
 
 
 ### 2. Enhancements to the Bindaas Mongo provider
