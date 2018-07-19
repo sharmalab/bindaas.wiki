@@ -18,3 +18,5 @@ Now you may create a query API to query the sample data we populated in Apache D
 You may directly query files in Drill. However, they require use of the character "`" which is by default disabled in Bindaas due to its security policies.
 
 You may also configure Drill itself to query data sources such as Mongo, MySQL, or HDFS. Thus, you can interface Bindaas to use Drill as a data source provider to query all these diverse data sources.
+
+Drill's SQL support works fine for query APIs. However, Drill provides [limited support](https://community.mapr.com/thread/18754-updatedelete-using-apache-drill) for updates. Its updates are written as drop and create. Therefore, currently, Bindaas support for Drill is limited to query APIs.
