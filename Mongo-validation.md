@@ -1,4 +1,6 @@
-POST with CSV has its own validation supported by OpenCSV. The entries must match the CSV headers. However, CSV does not support complex objects. Therefore the potential, as well as the challenges, come from the JSON inputs. We use Mongo's own validation for this. Mongo offers this feature starting from its 3.6 release. We can use it, since we have updated the mongo driver and Mongo database in this release.
+In this release, we have upgraded the CSV validation to the latest version of OpenCSV, and exploited the validation feature available since Mongo 3.6 for JSON validation.
+
+Mongo/POST with CSV has its own validation supported by OpenCSV. The entries must match the CSV headers. However, CSV does not support complex objects. Therefore the potential, as well as the challenges, come from the JSON inputs. We use Mongo's own validation for this. Mongo offers this feature starting from its 3.6 release. We can use it, since we have updated the mongo driver and Mongo database in this release.
 
 More details on this can be found from Mongo [documentation](https://docs.mongodb.com/manual/core/schema-validation/).
 
