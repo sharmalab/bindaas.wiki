@@ -16,6 +16,7 @@ Bindaas 3.0 provides a set of features and bug fixes to Bindaas-2.x.
 ### 3. Improved the build system entirely based on a single Maven root pom file
 
 Now it is just one step to build: mvn clean install from the root directory!
+
 Also, one step to start developing Bindaas: Just open the pom.xml from your favorite IDE, as a project.
 
 ### 4. Additional tests to the MySQL, Mongo, and Drill providers
