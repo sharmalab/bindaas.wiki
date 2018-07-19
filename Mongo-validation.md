@@ -112,3 +112,6 @@ name, status, phone
 
 
 Please note that for the JSON validation to be successful, the schema needs to be defined at the time when the collection was created. Bindaas currently does not provide a mechanism to impose validation to an existing collection that was created without such constructs in place. We have tested a [json-schema-validator](https://github.com/java-json-tools/json-schema-validator) to support such validations into existing collections. However, this is not implemented in Bindaas, as we did not find the usecase convincing or important for Bindaas Mongo query, to depend on this yet another library.
+
+
+Note: Avoid using CSV when you are using POST on an existing collection configured with validation. It will lead to accepting only the inputs that conform to *both* the schema that was stored at the creation time of the collection, and the CSV headers at the time of the POST action. This is most likely not the expected outcome.
