@@ -2,7 +2,7 @@ In this release, Bindaas supports more cursor and collection methods.
 
 # Sort
 
-Bindaas supports [sort](https://docs.mongodb.com/manual/reference/method/cursor.sort/) option.
+Bindaas supports [sort](https://docs.mongodb.com/manual/reference/method/cursor.sort/) option, as an optional parameter for the find operation.
 
 > {
 	"_operation" : "find" ,
@@ -17,7 +17,6 @@ Bindaas supports [sort](https://docs.mongodb.com/manual/reference/method/cursor.
                 
 Here, the results are first sorted in descending order of the property qty, and then ascending order of _id.
 
-More information on sort can be found [at the Mongo documentation](https://docs.mongodb.com/manual/reference/method/cursor.sort/).
 
 
 # Distinct
