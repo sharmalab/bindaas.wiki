@@ -6,7 +6,7 @@ First make sure to download, install, and start [Apache Drill](https://drill.apa
 
 To test Apache Drill as the data source, first, populate it with sample data.
 
-> CREATE TABLE tmp.mytable (N_NAME, N_NATIONKEY) AS SELECT N_NATIONKEY, N_NAME FROM dfs.`/Users/llovizna/Applications/apache-drill-1.13.0/sample-data/nation.parquet`;
+> CREATE TABLE tmp.mytable (N_NAME, N_NATIONKEY) AS SELECT N_NATIONKEY, N_NAME FROM dfs.\`/Users/llovizna/Applications/apache-drill-1.13.0/sample-data/nation.parquet\`;
 
 Now, you may configure Drill as a data source provider from the Bindaas admin dashboard. The username and password are optional and are required only if you have configured your Drill instance with authorization.
 
