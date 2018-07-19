@@ -18,6 +18,16 @@ Here, the results are first sorted in descending order of the property qty, and 
 More information on sort can be found [at the Mongo documentation](https://docs.mongodb.com/manual/reference/method/cursor.sort/).
 
 
+# Distinct
+Now Bindaas supports Distinct operation, as part of its query APIs.
+> {
+	"_operation" : "distinct" ,
+	"_operation_args" : {
+							"field" : "item",
+							"query" : {'qty': {$gt: 50}}
+						}
+}
+  
 # Comparison Query Operators
 Bindaas also supports comparison query operators such as [$gt](https://docs.mongodb.com/manual/reference/operator/query/gt/) as shown above.
 
@@ -34,6 +44,7 @@ Bindaas supports the [element](https://docs.mongodb.com/manual/reference/operato
 "limit" : 1000
 }
 }
+
 
 The above query returns the documents where the property 'qty' exists.
 
