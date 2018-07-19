@@ -1,4 +1,4 @@
-Bindaas Mongo data source provider naturally supports all the query and projection operators.
+Bindaas Mongo data source provider naturally supports all the [query and projection operators](https://docs.mongodb.com/manual/reference/operator/query/).
 
 # Comparison Query Operators
 Bindaas also supports comparison query operators such as [$gt](https://docs.mongodb.com/manual/reference/operator/query/gt/) as shown above.
