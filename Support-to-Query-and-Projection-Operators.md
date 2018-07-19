@@ -1,7 +1,18 @@
 Bindaas Mongo data source provider naturally supports all the [query and projection operators](https://docs.mongodb.com/manual/reference/operator/query/).
 
 # Comparison Query Operators
-Bindaas also supports comparison query operators such as [$gt](https://docs.mongodb.com/manual/reference/operator/query/gt/) as shown above.
+Bindaas also supports comparison query operators such as [$gt](https://docs.mongodb.com/manual/reference/operator/query/gt/).
+
+> {
+	"_operation" : "find" ,
+	"_operation_args" : {
+							"query" : {'qty': {$gt: 50}} ,
+							"fields" :{ 'type' : 0 },
+							"skip" : 0,
+							"limit" : 1000,
+							"sort" : {'qty': -1, '_id':1}
+						}
+}
 
 
 # Element Query Operators
@@ -34,7 +45,7 @@ The above query returns the documents where the property 'qty' consists of a val
 
 # Regular Expressions
 
-Bindaas supports regular expressions [($regex)](https://docs.mongodb.com/manual/reference/operator/query/regex/#op._S_regex), as shown below.
+Bindaas supports regular expressions [($regex)](https://docs.mongodb.com/manual/reference/operator/query/regex/#op._S_regex).
 > {
 	"_operation" : "find" ,
 	"_operation_args" : {
@@ -50,7 +61,7 @@ Bindaas supports regular expressions [($regex)](https://docs.mongodb.com/manual/
 
 
 # Projection Operators
-Bindaas supports projection operators such as [$meta](https://docs.mongodb.com/manual/reference/operator/projection/meta/#proj._S_meta) as shown below:
+Bindaas supports projection operators such as [$meta](https://docs.mongodb.com/manual/reference/operator/projection/meta/#proj._S_meta).
 
 > {
 	"_operation" : "find" ,
