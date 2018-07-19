@@ -59,3 +59,20 @@ The above query returns the documents where the property 'qty' exists.
 }      
 
 The above query returns the documents where the property 'qty' consists of a value type of double.  
+
+# Regular Expressions ($regex)
+
+Bindaas supports regular expressions, as shown below.
+> {
+	"_operation" : "find" ,
+	"_operation_args" : {
+							"query" : {'item': {$regex: "mp", $options: "i"}},
+							"fields" :{ 'type' : 0 },
+							"skip" : 0,
+							"limit" : 1000,
+							"sort" : {'qty': -1, '_id':1}
+						}
+}
+                   
+
+For more information on using regular expressions in your mongo query, please refer to the [documentation](https://docs.mongodb.com/manual/reference/operator/query/regex/#op._S_regex).
