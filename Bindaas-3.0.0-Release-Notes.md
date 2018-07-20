@@ -32,7 +32,7 @@ Also, one step to start developing Bindaas: Open the pom.xml from your favorite 
 
 MySQL, Mongo, and [Drill](https://github.com/sharmalab/bindaas/wiki/Bindaas-Drill-Provider) data source providers have been widely tested.
 
-Tested against the load and SQL injection attacks.
+Tested against heavy load and SQL injection attacks.
 
 
 
