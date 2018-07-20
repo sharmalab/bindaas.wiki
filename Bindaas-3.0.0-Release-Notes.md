@@ -18,7 +18,9 @@ Bindaas 3.0 is a Bindaas major release. It provides a set of bug fixes and incor
 - Updated mongo and java driver to the latest version.
 - Tested to confirm that persistent connection issues do not exist in the latest Mongo connector.
 
-## 3. Improved build system to compile and install the middleware, in a single command, entirely based on a single Maven root pom file. Issue the below command from the project root directory.
+## 3. Improved build system 
+
+Now you can compile and install Bindaas from source code using a single command, using a root parent pom file. Issue the below command from the project source code root directory.
 
 > mvn clean install
 
@@ -26,9 +28,11 @@ Bindaas 3.0 is a Bindaas major release. It provides a set of bug fixes and incor
 Also, one step to start developing Bindaas: Open the pom.xml from your favorite IDE, as a project.
 
 
-## 4. Improved and vigorously tested MySQL, Mongo, and [Drill](https://github.com/sharmalab/bindaas/wiki/Bindaas-Drill-Provider) data source providers
+## 4. Improved and vigorously tested data source providers
 
-Tested against the load and injection attacks.
+MySQL, Mongo, and [Drill](https://github.com/sharmalab/bindaas/wiki/Bindaas-Drill-Provider) data source providers have been widely tested.
+
+Tested against the load and SQL injection attacks.
 
 
 
