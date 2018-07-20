@@ -1,4 +1,4 @@
-Bindaas 3.0 provides a set of features and bug fixes to Bindaas-2.x.
+Bindaas 3.0 provides a set of features and bug fixes to Bindaas-2.x. It is completely backward-compatible with the 2.x releases.
 
 ### 1. Support for additional Mongo Queries
 - [Support updates](https://github.com/sharmalab/bindaas/wiki/Updates-to-Mongo-Documents).
