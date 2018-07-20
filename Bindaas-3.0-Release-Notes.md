@@ -1,19 +1,22 @@
-Bindaas 3.0 provides a set of features and bug fixes to Bindaas-2.x. It is completely backward-compatible with the 2.x releases.
+Bindaas 3.0 is a Bindaas major release. It provides a set of bug fixes and incorporates a few commonly requested features. It also updates a few dependencies to the latest version to ensure bug fixes from the upstream. It is completely backward-compatible with the 2.x releases.
 
-### 1. Support for additional Mongo Queries
+# What is new in this release
+
+
+## 1. Support for additional Mongo Queries
 - [Support updates](https://github.com/sharmalab/bindaas/wiki/Updates-to-Mongo-Documents).
 - [Support all the Query and Projection Operators](https://github.com/sharmalab/bindaas/wiki/Support-to-Query-and-Projection-Operators).
 - [Support for additional collection and cursor methods](https://github.com/sharmalab/bindaas/wiki/Support-for-additional-collection-and-cursor-methods).
 - [Support execution of the POST/PUT queries with validation](https://github.com/sharmalab/bindaas/wiki/Mongo-validation).
 
 
-### 2. Enhancements to the Bindaas Mongo provider
+## 2. Enhancements to the Bindaas Mongo provider
 - Improvements in the front-end.
 - Ensuring the expired and revoked/deleted user API keys are removed from the Google Cache to avoid them being functional beyond their validity.
 - Updated mongo and java driver to the latest version.
 - Tested to confirm that persistent connection issues do not exist in the latest Mongo connector.
 
-### 3. Improved the build system entirely based on a single Maven root pom file
+## 3. Improved the build system entirely based on a single Maven root pom file
 
 Now it is just one step to build. Issue the below command from the project root directory.
 
@@ -23,4 +26,4 @@ Now it is just one step to build. Issue the below command from the project root 
 Also, one step to start developing Bindaas: Just open the pom.xml from your favorite IDE, as a project.
 
 
-### 4. Improved and vigorously tested MySQL, Mongo, and [Drill](https://github.com/sharmalab/bindaas/wiki/Bindaas-Drill-Provider) data source providers
+## 4. Improved and vigorously tested MySQL, Mongo, and [Drill](https://github.com/sharmalab/bindaas/wiki/Bindaas-Drill-Provider) data source providers
