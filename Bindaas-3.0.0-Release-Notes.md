@@ -20,7 +20,7 @@ Bindaas 3.0 is a Bindaas major release. It provides a set of bug fixes and incor
 
 ## 3. Improved build system 
 
-Now you can compile and install Bindaas from source code using a single command, using a root parent pom file. Issue the below command from the project source code root directory.
+Now you can compile and install Bindaas from source code using a single command, using a root parent pom file. Issue the below command from the project source code root directory. We also got rid of the local Maven Nexus, which was making it impossible to build Bindaas outside the Emory BMI without a VPN access. With the move to the public maven Nexus and upgrade to the latest versions for some dependencies and plugins, we have significantly improved the build time and stability.
 
 > mvn clean install
 
