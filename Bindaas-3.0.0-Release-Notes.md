@@ -30,7 +30,7 @@ We also got rid of the local Maven Nexus, which was making it impossible to buil
 
 ## 4. Improved and vigorously tested data source providers
 
-MySQL, Mongo, and [Drill](https://github.com/sharmalab/bindaas/wiki/Bindaas-Drill-Provider) data source providers have been widely tested.
+MySQL, Mongo, Postgres, and [Drill](https://github.com/sharmalab/bindaas/wiki/Bindaas-Drill-Provider) data source providers have been widely tested.
 
 Tested against heavy load and SQL injection attacks.
 
