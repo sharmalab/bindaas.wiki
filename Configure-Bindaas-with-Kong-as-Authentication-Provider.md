@@ -1,4 +1,14 @@
-Here we will look into configuring Kong using its Docker container as authentication provider for Bindaas.
+You may disable the authentication of Bindaas in favor of leveraging an authentication mechanism provided by an external authentication provider such as an API gateway.
+
+In such a case, the apikey in the below query will rather be validated by the API gateway external to Bindaas, and not be Bindaas itself.
+
+curl http://localhost:9099/services/test/mongo/query/find?apikey=4n6UBle6Jx5EpvvbqbASzD93pgjEZ6AM
+
+Here we will look into configuring Kong using its Docker container as the authentication provider for Bindaas.
+
+Please note that kong uses the parameter "apikey" unlike Bindaas which uses "api_key". This parameter can differ between the different API gateways and authentication providers. Be aware.
+
+
 
 ## Configure Kong with Postgres and Apache DS
 
