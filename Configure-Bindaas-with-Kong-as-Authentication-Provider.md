@@ -47,6 +47,9 @@ $ curl -i -X POST \
   --url http://localhost:8001/apis/bindaxy/plugins/ \
   --data 'name=key-auth'
 
+The above commands secures the "bindaxy" api that we created before, with an apikey authentication. The apikey can be passed as a header (using -H 'apikey: <some_key>') or with the URL (as shown in this page).
+
+More information can be found at https://docs.konghq.com/plugins/key-authentication/
 
 ## Calling an api that is configured with an apikey
 
