@@ -41,7 +41,7 @@ Replace "docker.for.mac.host.internal" in the above commands with "host.docker.i
 
 
 
-## Enable apikey authorization for an api. 
+## Enable apikey authorization for an api
 
 $ curl -i -X POST \
   --url http://localhost:8001/apis/bindaxy/plugins/ \
