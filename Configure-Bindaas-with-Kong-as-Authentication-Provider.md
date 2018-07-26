@@ -1,6 +1,4 @@
-# How to configure Bindaas with Kong API Gateway for its authentication?
-
-Here we will look into configuring Kong using the Docker containers.
+Here we will look into configuring Kong using its Docker container as authentication provider for Bindaas.
 
 ## Configure Kong with Postgres and Apache DS
 
