@@ -17,7 +17,7 @@ curl http://localhost:9099/services/test/mongo/query/find
 
 # Can I use X instead of Bindaas' own authentication capabilities?
 
-Definitely! You can disable the authentication provided by Bindaas in favor of using an authentication provider external to Bindaas. For example, you may [configure Bindaas with Kong as the authentication provider](https://github.com/sharmalab/bindaas/wiki/Configure-Bindaas-with-Kong-as-Authentication-Provider)
+Definitely! You can disable the authentication provided by Bindaas in favor of using an authentication provider external to Bindaas. For example, you may [configure Bindaas with Kong as the authentication provider](https://github.com/sharmalab/bindaas/wiki/Configure-Bindaas-with-Kong-as-Authentication-Provider).
 
 
 # How to change the admin dashboard port from 8080 to something else?
