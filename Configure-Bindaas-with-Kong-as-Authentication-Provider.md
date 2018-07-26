@@ -48,6 +48,8 @@ $ curl -i -X POST \
   --data 'name=key-auth'
 
 
+## Calling an api that is configured with an apikey
+
 Now if you invoke the api without providing an apikey, it will give the below message.
 
 $ curl -i -X GET --url http://127.0.0.1:8000/services/test/mongo/query/find --header 'Host: bindaxy.com'
