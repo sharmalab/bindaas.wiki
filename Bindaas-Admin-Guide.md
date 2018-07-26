@@ -21,7 +21,7 @@ In such case, the api_key in the below query will rather be validated by the API
 curl http://localhost:9099/services/test/mongo/query/find?api_key=d9076d81-147d-44c3-9af6-d3dc5d9f204wb
 
 
-# How to configure with Kong API Gateway for its authentication?
+# How to configure Bindaas with Kong API Gateway for its authentication?
 
 Here we will look into configuring Kong using the Docker containers.
 
