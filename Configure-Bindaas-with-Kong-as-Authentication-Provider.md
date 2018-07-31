@@ -51,7 +51,11 @@ Replace "docker.for.mac.host.internal" in the above commands with "host.docker.i
 
 
 
-## Enable apikey authorization for an api
+## Enable apikey authentication for an api
+
+First, disable the Bindaas' own authentication by configuring bin/bindaas.config.json as below:
+
+>   "enableAuthentication": false,
 
 $ curl -i -X POST \
   --url http://localhost:8001/apis/bindaxy/plugins/ \
