@@ -14,9 +14,9 @@ Here we will look into configuring Kong using its Docker container as the authen
 
 ## Configure Kong with Postgres and Apache DS
 
-First get the Sharmalab's kong-ldap repository:
+First get the kong-ldap repository:
 
-$ git clone https://github.com/sharmalab/kong-ldap.git
+$ git clone https://github.com/pradeeban/kong-ldap
 
 Now run the buildRun script:
 
