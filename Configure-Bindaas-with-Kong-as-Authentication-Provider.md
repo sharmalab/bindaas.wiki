@@ -46,6 +46,10 @@ $ sh buildRun.sh
 
 
 ----------------- the below commands are for Kong 0.12 which is not compatible with 0.14 -------------
+
+
+
+
 $ curl -i -X POST   --url http://127.0.0.1:8001/apis/   --data 'name=bindaxy'   --data 'hosts=bindaxy.com'  --data 'upstream_url=http://docker.for.mac.host.internal:9099'
 
 If neither Bindaas nor Kong is configured with authentication, you may call the api without using an api_key as shown below:
