@@ -207,12 +207,14 @@ Via: kong/0.14.0
 
 ## LDAP Configuration
 
+
+
 ## Enable the Kong LDAP plugin on a route
 
 $ curl -X POST http://localhost:8001/routes/{3bd042f9-6020-4a9d-a394-63d2fab63ea4}/plugins \
     --data "name=ldap-auth"  \
     --data "config.hide_credentials=true" \
-    --data "config.ldap_host=ldap.example.com" \
+    --data "config.ldap_host=lion.bmi.emory.edu" \
     --data "config.ldap_port=389" \
     --data "config.start_tls=false" \
     --data "config.base_dn=dc=example,dc=com" \
@@ -226,6 +228,10 @@ $ curl -X POST http://localhost:8001/routes/{3bd042f9-6020-4a9d-a394-63d2fab63ea
 
 Please note above we have replaced the {route_id} in the below command with a route_id (id of a route) that we created before for our service.
 
+Also config.ldap_host is set to lion.bmi.emory.edu, as in our Kong-ldap container command:
+
+$ docker run --hostname lion.bmi.emory.edu --name kong-ldap -d  -p 389:10389 openmicroscopy/apacheds
+
 
 $ curl -X POST http://localhost:8001/routes/{route_id}/plugins \
     --data "name=ldap-auth"  \
@@ -238,3 +244,6 @@ $ curl -X POST http://localhost:8001/routes/{route_id}/plugins \
     --data "config.attribute=cn" \
     --data "config.cache_ttl=60" \
     --data "config.header_type=ldap"
+
+
+
