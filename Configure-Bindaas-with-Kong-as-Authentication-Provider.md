@@ -14,6 +14,12 @@ Here we will look into configuring Kong using its Docker container as the authen
 
 ## Configure Kong with Postgres and Apache DS
 
+You have 2 choices.
+
+1. You may download Kong from the repository - https://docs.konghq.com/install/osx/?_ga=2.92884957.1927372678.1533053872-2008063826.1531747033
+
+2. Use Docker images
+
 First get the kong-ldap repository:
 
 $ git clone https://github.com/pradeeban/kong-ldap
