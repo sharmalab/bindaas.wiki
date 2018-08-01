@@ -16,7 +16,7 @@ Use the port 10389 as the LDAP Listener port in the configuration.
 
 Sample configurations:
 
-Fully Qualified Hostname =  pradeebans-mbp.wireless.emory.edu
+Fully Qualified Hostname =  docker.for.mac.host.internal
 
 LDAP Listener Port = 10389
 
@@ -28,10 +28,11 @@ Root User DN = cn=example.com
 
 Password = root
 
+docker.for.mac.host.internal is set to 127.0.0.1 in /etc/hosts
 
 You may choose to have Directory Data. You may use an LDIF file such as https://gist.githubusercontent.com/evolve2k/1133500/raw/dd23f0f9b317b3c18ac9337bc44034cefbed328e/ldif
 
-Make sure thart the DN matches. 
+Make sure that the DN matches. 
 
 Alternatively, you may also "Import Automatically Generated Sample Data."
 
