@@ -1,0 +1,24 @@
+## LDAP Configuration
+
+First, download and configure an LDAP such as [OpenDJ](https://github.com/sharmalab/bindaas/wiki/Configure-OpenDJ) or [Apache DS](https://github.com/sharmalab/bindaas/wiki/Configure-Apache-DS).
+
+## Enable the Kong LDAP plugin on a route
+
+$ curl -X POST http://localhost:8001/routes/{6fb0a141-5a99-4329-b600-f29d0635f706}/plugins --data "name=ldap-auth" --data "config.hide_credentials=true" --data "config.ldap_host=docker.for.mac.host.internal" --data "config.ldap_port=10389" --data "config.start_tls=false" --data "config.base_dn=dc=example,dc=com" --data "config.verify_ldap_host=false" --data "config.attribute=cn" --data "config.cache_ttl=60" --data "config.header_type=ldap"
+
+Please note above we have replaced the {route_id} in the below command with a route_id (id of a route) that we created before for our service.
+
+Also, config.ldap_host is set to docker.for.mac.host.internal and config.ldap_port to 10389, as we use the Apache DS installation in the host.
+
+
+### Authenticate with an LDAP entry.
+
+
+$ curl -i -X GET
+--url http://localhost:8000
+--header "Host: find-service.com"
+--header "Authorization: ldap base64(rjsmith:rJsmitH)"
+
+
+
+Above, the username and password are rjsmith and rJsmitH, respectively, as set from the LDAP (we did it by importing the sample ldif file during the configuration of OpenDJ).
