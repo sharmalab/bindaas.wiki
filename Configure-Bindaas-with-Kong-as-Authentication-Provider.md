@@ -226,3 +226,16 @@ $ curl -X POST http://localhost:8001/routes/{3bd042f9-6020-4a9d-a394-63d2fab63ea
 Please note above we have replaced the {route_id} in the below command with a route_id (id of a route) that we created before for our service.
 
 Also, config.ldap_host is set to docker.for.mac.host.internal and config.ldap_port to 10389, as we use the Apache DS installation in the host.
+
+
+### Authenticate with an LDAP entry.
+
+
+$ curl -i -X GET
+--url http://localhost:8000
+--header "Host: find-service.com"
+--header "Authorization: ldap base64(rjsmith:rJsmitH)"
+
+
+
+Above, the username and password are rjsmith and rJsmitH, respectively, as set from the LDAP (we did it by importing the sample ldif file during the configuration of OpenDJ).
