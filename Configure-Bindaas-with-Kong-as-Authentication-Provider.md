@@ -225,7 +225,7 @@ $ curl -X POST http://localhost:8001/routes/{3bd042f9-6020-4a9d-a394-63d2fab63ea
     --data "name=ldap-auth"  \
     --data "config.hide_credentials=true" \
     --data "config.ldap_host=docker.for.mac.host.internal" \
-    --data "config.ldap_port=389" \
+    --data "config.ldap_port=10389" \
     --data "config.start_tls=false" \
     --data "config.base_dn=dc=example,dc=com" \
     --data "config.verify_ldap_host=false" \
@@ -235,4 +235,4 @@ $ curl -X POST http://localhost:8001/routes/{3bd042f9-6020-4a9d-a394-63d2fab63ea
 
 Please note above we have replaced the {route_id} in the below command with a route_id (id of a route) that we created before for our service.
 
-Also, config.ldap_host is set to docker.for.mac.host.internal, as we use the Apache DS installation in the host.
+Also, config.ldap_host is set to docker.for.mac.host.internal and config.ldap_port to 10389, as we use the Apache DS installation in the host.
