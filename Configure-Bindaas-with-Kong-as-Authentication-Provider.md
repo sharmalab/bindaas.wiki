@@ -104,7 +104,7 @@ Via: kong/0.14.0
 You have two options.
 
 1. Use [key-auth](https://github.com/sharmalab/bindaas/wiki/Configure-the-key-auth-plugin-for-a-Service-with-Kong).
-2. Use [ldap-auth] (https://github.com/sharmalab/bindaas/wiki/Configure-the-ldap-auth-plugin-for-a-Service-with-Kong).
+2. Use [ldap-auth](https://github.com/sharmalab/bindaas/wiki/Configure-the-ldap-auth-plugin-for-a-Service-with-Kong).
 
 
 
