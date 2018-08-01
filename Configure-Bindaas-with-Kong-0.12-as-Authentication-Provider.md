@@ -1,3 +1,5 @@
+## **You are reading an old version. Probably you should consider [configuring with a later version of Kong](https://github.com/sharmalab/bindaas/wiki/Configure-Bindaas-with-Kong-as-Authentication-Provider).**
+
 You may disable the authentication of Bindaas in favor of leveraging an authentication mechanism provided by an external authentication provider such as an API gateway.
 
 In such a case, the apikey in the below query will rather be validated by the API gateway external to Bindaas, and not be Bindaas itself.
