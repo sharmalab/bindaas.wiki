@@ -7,6 +7,8 @@ $ mvn clean install -f OpenDJ/forgerock-parent
 $ mvn clean install -f OpenDJ
 
 
+The build zip can be found at /Users/llovizna/programs/OpenDJ/opendj-server-legacy/target/package/opendj-4.1.11-SNAPSHOT.zip
+
 $ cd OpenDJ/opendj-server-legacy/target/package/opendj
 
 $ ./setup
