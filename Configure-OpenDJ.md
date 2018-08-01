@@ -16,7 +16,8 @@ $ ./setup
 
 Use the port 10389 as the LDAP Listener port in the configuration.
 
-Sample configurations:
+
+### Sample configurations:
 
 Fully Qualified Hostname =  docker.for.mac.host.internal
 
@@ -40,7 +41,7 @@ Alternatively, you may also "Import Automatically Generated Sample Data."
 
 
 
-A sample ldif file is given below:
+### A sample ldif file
 
 dn: dc=example,dc=com
 
@@ -99,7 +100,9 @@ creatorsName: cn=Directory Manager,cn=Root DNs,cn=config
 entryUUID: 8f73cf49-e39a-4fd2-9126-a2d5998f6c7b
 
 
-Above, both uid and userpassword are set as smitha.
+### Execution
+
+In the above ldif file, both uid and userpassword are set as smitha.
 
 
 
