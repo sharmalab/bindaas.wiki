@@ -12,7 +12,7 @@ Please note that kong uses the parameter "apikey" unlike Bindaas which uses "api
 Here we will look into configuring Kong using its Docker container as the authentication provider for Bindaas. This document uses Kong version 0.14.0-alpine, which is the current latest version of Kong.
 
 
-## Configure Kong with Postgres and Apache DS
+## Configure Kong with Postgres
 
 You have 2 choices.
 
