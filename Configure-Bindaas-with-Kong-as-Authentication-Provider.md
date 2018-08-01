@@ -44,14 +44,14 @@ To create something using the Admin API, we will use the port 8001, whereas we u
 $ curl -i -X POST --url http://localhost:8001/services/ --data 'name=find-service' --data 'url=http://docker.for.mac.host.internal:9099/services/test/mongo/query/find'
 
 HTTP/1.1 201 Created
-Date: Tue, 31 Jul 2018 19:59:51 GMT
+Date: Wed, 01 Aug 2018 16:04:04 GMT
 Content-Type: application/json; charset=utf-8
 Connection: keep-alive
 Access-Control-Allow-Origin: *
 Server: kong/0.14.0
 Content-Length: 309
 
-{"host":"docker.for.mac.host.internal","created_at":1533067191,"connect_timeout":60000,"id":"965c3b89-cba6-4de4-b8af-dc81f8a9c05d","protocol":"http","name":"find-service","read_timeout":60000,"port":9099,"path":"\/services\/test\/mongo\/query\/find","updated_at":1533067191,"retries":5,"write_timeout":60000}
+{"host":"docker.for.mac.host.internal","created_at":1533139444,"connect_timeout":60000,"id":"a2678cff-b63a-4416-a4e4-1a60b1084a4c","protocol":"http","name":"find-service","read_timeout":60000,"port":9099,"path":"\/services\/test\/mongo\/query\/find","updated_at":1533139444,"retries":5,"write_timeout":60000}
 
 
 
@@ -65,14 +65,14 @@ $ curl -i -X POST --url http://localhost:8001/services/find-service/routes --dat
 
 
 HTTP/1.1 201 Created
-Date: Tue, 31 Jul 2018 20:00:13 GMT
+Date: Wed, 01 Aug 2018 16:04:22 GMT
 Content-Type: application/json; charset=utf-8
 Connection: keep-alive
 Access-Control-Allow-Origin: *
 Server: kong/0.14.0
 Content-Length: 295
 
-{"created_at":1533067213,"strip_path":true,"hosts":["find-service.com"],"preserve_host":false,"regex_priority":0,"updated_at":1533067213,"paths":null,"service":{"id":"965c3b89-cba6-4de4-b8af-dc81f8a9c05d"},"methods":null,"protocols":["http","https"],"id":"3bd042f9-6020-4a9d-a394-63d2fab63ea4"}
+{"created_at":1533139462,"strip_path":true,"hosts":["find-service.com"],"preserve_host":false,"regex_priority":0,"updated_at":1533139462,"paths":null,"service":{"id":"a2678cff-b63a-4416-a4e4-1a60b1084a4c"},"methods":null,"protocols":["http","https"],"id":"6fb0a141-5a99-4329-b600-f29d0635f706"}
 
 
 ### Forward your requests through Kong
