@@ -116,6 +116,18 @@ $ bin/start-ds
 
 $ bin/control-panel
 
+Confirm your installation is successful by the below command:
+
+$ ldapsearch -host pradeebans-mbp.wireless.emory.edu, -port 10389 -binddN cn=example.com --passwd root
+
+
+$ ldapwhoami -vvv -h pradeebans-mbp.wireless.emory.edu -p 10389 -D cn=fe,dc=example,dc=com -w smitha
+
+ldap_initialize( ldap://pradeebans-mbp.wireless.emory.edu:10389 )
+dn:cn=fe,dc=example,dc=com
+Result: Success (0)
+
+
 To stop:
 
 $ bin/stop-ds
