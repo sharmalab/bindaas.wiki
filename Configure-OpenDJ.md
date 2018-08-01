@@ -30,7 +30,7 @@ Root User DN = cn=example.com
 
 Password = root
 
-docker.for.mac.host.internal is set to 127.0.0.1 in /etc/hosts
+docker.for.mac.host.internal is NOT set to 127.0.0.1 (or anything else) in /etc/hosts
 
 You may choose to have Directory Data. You may use an LDIF file such as https://gist.githubusercontent.com/evolve2k/1133500/raw/dd23f0f9b317b3c18ac9337bc44034cefbed328e/ldif
 
