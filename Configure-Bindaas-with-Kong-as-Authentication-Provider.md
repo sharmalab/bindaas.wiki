@@ -58,7 +58,7 @@ Content-Length: 309
 
 
 
-Note that above we are using docker.for.mac.host.internal since we are accessing localhost in the host, from the docker container of Kong.
+Note that above we are using docker.for.mac.host.internal since we are accessing localhost in the host (we are in using Docker for Mac), from the docker container of Kong.
 
 
 
@@ -207,14 +207,14 @@ Via: kong/0.14.0
 
 ## LDAP Configuration
 
-
+First, download and configure an LDAP such as [Apache DS](https://directory.apache.org/studio/downloads.html).
 
 ## Enable the Kong LDAP plugin on a route
 
 $ curl -X POST http://localhost:8001/routes/{3bd042f9-6020-4a9d-a394-63d2fab63ea4}/plugins \
     --data "name=ldap-auth"  \
     --data "config.hide_credentials=true" \
-    --data "config.ldap_host=lion.bmi.emory.edu" \
+    --data "config.ldap_host=docker.for.mac.host.internal" \
     --data "config.ldap_port=389" \
     --data "config.start_tls=false" \
     --data "config.base_dn=dc=example,dc=com" \
@@ -222,28 +222,7 @@ $ curl -X POST http://localhost:8001/routes/{3bd042f9-6020-4a9d-a394-63d2fab63ea
     --data "config.attribute=cn" \
     --data "config.cache_ttl=60" \
     --data "config.header_type=ldap"
-
-{"created_at":1533068443000,"config":{"header_type":"ldap","timeout":10000,"keepalive":60000,"hide_credentials":true,"ldap_host":"ldap.example.com","ldap_port":389,"start_tls":false,"verify_ldap_host":false,"cache_ttl":60,"anonymous":"","attribute":"cn","base_dn":"dc=example,dc=com"},"id":"07fb6ac8-744d-404b-9b62-bd952a5de3f6","enabled":true,"route_id":"3bd042f9-6020-4a9d-a394-63d2fab63ea4","name":"ldap-auth"}
-
 
 Please note above we have replaced the {route_id} in the below command with a route_id (id of a route) that we created before for our service.
 
-Also config.ldap_host is set to lion.bmi.emory.edu, as in our Kong-ldap container command:
-
-$ docker run --hostname lion.bmi.emory.edu --name kong-ldap -d  -p 389:10389 openmicroscopy/apacheds
-
-
-$ curl -X POST http://localhost:8001/routes/{route_id}/plugins \
-    --data "name=ldap-auth"  \
-    --data "config.hide_credentials=true" \
-    --data "config.ldap_host=ldap.example.com" \
-    --data "config.ldap_port=389" \
-    --data "config.start_tls=false" \
-    --data "config.base_dn=dc=example,dc=com" \
-    --data "config.verify_ldap_host=false" \
-    --data "config.attribute=cn" \
-    --data "config.cache_ttl=60" \
-    --data "config.header_type=ldap"
-
-
-
+Also, config.ldap_host is set to docker.for.mac.host.internal, as we use the Apache DS installation in the host.
