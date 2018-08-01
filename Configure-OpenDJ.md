@@ -44,6 +44,8 @@ To start:
 
 $ bin/start-ds
 
+$ bin/control-panel
+
 To stop:
 
 $ bin/stop-ds
