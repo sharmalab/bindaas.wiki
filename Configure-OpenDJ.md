@@ -39,6 +39,44 @@ Make sure that the DN matches.
 Alternatively, you may also "Import Automatically Generated Sample Data."
 
 
+
+A sample ldif file is given below:
+dn: dc=example,dc=com
+objectClass: organization
+objectClass: dcObject
+objectClass: top
+o: Example, Inc.
+dc: example
+description: My wonderful company as much text as you want to place in this line up to 32K continuation data for the line above must have <CR> or <CR><LF> i.e. ENTER works on both Windows and *nix system - new line MUST begin with ONE SPACE
+entryUUID: 724bddc1-a3d1-3d8d-b43c-ae7f3fa6954f
+
+dn: ou=people,dc=example,dc=com
+objectClass: top
+objectClass: organizationalunit
+ou: people
+description: All people in organisation
+entryUUID: eb8f50dc-6283-3541-a1b3-d0ac3cae9e28
+
+dn: cn=fe,dc=example,dc=com
+objectClass: top
+objectClass: inetOrgPerson
+objectClass: organizationalPerson
+objectClass: person
+sn: fe
+cn: fe
+givenName: fe
+userPassword: {SSHA}PtFv+4jkzvP7NYeDDAjxDAfeEsSVGyWYphD6sQ==
+uid: smitha
+createTimestamp: 20180801183558Z
+pwdChangedTime: 20180801183558.934Z
+creatorsName: cn=Directory Manager,cn=Root DNs,cn=config
+entryUUID: 8f73cf49-e39a-4fd2-9126-a2d5998f6c7b
+
+
+Above, both uid and userpassword are set as smitha.
+
+
+
 Once the configuration is complete, open the OpenDJ Server control panel with the credentials you provided.
 
 In our case, it is cn=example.com and root.
