@@ -11,6 +11,24 @@ Please note above we have replaced the {route_id} in the below command with a ro
 Also, config.ldap_host is set to docker.for.mac.host.internal and config.ldap_port to 10389, as we use the Apache DS installation in the host.
 
 
+### Verify that the plugin is properly configured
+
+$ curl -i -X GET --url http://localhost:8000/ --header 'Host: find-service.com'
+
+  HTTP/1.1 401 Unauthorized
+Date: Tue, 31 Jul 2018 20:03:46 GMT
+Content-Type: application/json; charset=utf-8
+Connection: keep-alive
+WWW-Authenticate: Key realm="kong"
+Server: kong/0.14.0
+Content-Length: 41
+
+{"message":"No API key found in request"}
+
+
+As you can see, now the call to the API fails when no authentication was given.
+
+
 ### Authenticate with an LDAP entry.
 
 
