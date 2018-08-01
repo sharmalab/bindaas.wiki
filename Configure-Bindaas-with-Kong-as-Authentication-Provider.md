@@ -209,6 +209,16 @@ Via: kong/0.14.0
 
 First, download and configure an LDAP such as [Apache DS](https://directory.apache.org/studio/downloads.html).
 
+Currently, there is an [unresolved bug](https://issues.apache.org/jira/browse/DIRSTUDIO-1155) in the Apache DS for Mac.
+
+As a workaround, use Vim to edit the application directly.
+
+$ vim /Applications/ApacheDirectoryStudio.app/Contents/Eclipse/ApacheDirectoryStudio.ini
+
+Add --add-modules=ALL-SYSTEM as the last line in the ini file.
+
+Save and quit. Now your Apache DS should start successfully.
+
 ## Enable the Kong LDAP plugin on a route
 
 $ curl -X POST http://localhost:8001/routes/{3bd042f9-6020-4a9d-a394-63d2fab63ea4}/plugins \
