@@ -41,10 +41,7 @@ To create something using the Admin API, we will use the port 8001, whereas we u
 
 ### Add your Bindaas Service using the Kong Admin API
 
-$ curl -i -X POST \
-  --url http://localhost:8001/services/ \
-  --data 'name=find-service' \
-  --data 'url=http://docker.for.mac.host.internal:9099/services/test/mongo/query/find'
+$ curl -i -X POST --url http://localhost:8001/services/ --data 'name=find-service' --data 'url=http://docker.for.mac.host.internal:9099/services/test/mongo/query/find'
 
 HTTP/1.1 201 Created
 Date: Tue, 31 Jul 2018 19:59:51 GMT
@@ -64,9 +61,7 @@ Note that above we are using docker.for.mac.host.internal since we are accessing
 
 ### Add a Route for the Service
 
-$ curl -i -X POST \
-  --url http://localhost:8001/services/find-service/routes \
-  --data 'hosts[]=find-service.com'
+$ curl -i -X POST --url http://localhost:8001/services/find-service/routes --data 'hosts[]=find-service.com'
 
 
 HTTP/1.1 201 Created
@@ -82,9 +77,7 @@ Content-Length: 295
 
 ### Forward your requests through Kong
 
-$ curl -i -X GET \
-  --url http://localhost:8000/ \
-  --header 'Host: find-service.com'
+$ curl -i -X GET --url http://localhost:8000/ --header 'Host: find-service.com'
 
   HTTP/1.1 200 OK
 Content-Type: application/json
@@ -108,9 +101,7 @@ Via: kong/0.14.0
 
 ### Configure the key-auth plugin for the Service with Kong
 
-$ curl -i -X POST \
-  --url http://localhost:8001/services/find-service/plugins/ \
-  --data 'name=key-auth'
+$ curl -i -X POST --url http://localhost:8001/services/find-service/plugins/ --data 'name=key-auth'
 
   HTTP/1.1 201 Created
 Date: Tue, 31 Jul 2018 20:02:56 GMT
@@ -126,9 +117,7 @@ Content-Length: 276
 
 ### Verify that the plugin is properly configured
 
-$ curl -i -X GET \
-  --url http://localhost:8000/ \
-  --header 'Host: find-service.com'
+$ curl -i -X GET --url http://localhost:8000/ --header 'Host: find-service.com'
 
   HTTP/1.1 401 Unauthorized
 Date: Tue, 31 Jul 2018 20:03:46 GMT
@@ -159,9 +148,7 @@ Content-Length: 106
 
 ### Provision key credentials for your Consumer
 
-$ curl -i -X POST \
-  --url http://localhost:8001/consumers/Jason/key-auth/ \
-  --data 'key=ThisIsMyNEWWWKeyeee'
+$ curl -i -X POST --url http://localhost:8001/consumers/Jason/key-auth/ --data 'key=ThisIsMyNEWWWKeyeee'
 
 
   HTTP/1.1 201 Created
@@ -177,10 +164,7 @@ Content-Length: 154
 
 ### Verify that your Consumer credentials are valid
 
-$ curl -i -X GET \
-  --url http://localhost:8000 \
-  --header "Host: find-service.com" \
-  --header "apikey: ThisIsMyNEWWWKeyeee"
+$ curl -i -X GET --url http://localhost:8000 --header "Host: find-service.com" --header "apikey: ThisIsMyNEWWWKeyeee"
 
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -211,17 +195,7 @@ First, download and configure an LDAP such as [OpenDJ](https://github.com/sharma
 
 ## Enable the Kong LDAP plugin on a route
 
-$ curl -X POST http://localhost:8001/routes/{3bd042f9-6020-4a9d-a394-63d2fab63ea4}/plugins \
-    --data "name=ldap-auth"  \
-    --data "config.hide_credentials=true" \
-    --data "config.ldap_host=docker.for.mac.host.internal" \
-    --data "config.ldap_port=10389" \
-    --data "config.start_tls=false" \
-    --data "config.base_dn=dc=example,dc=com" \
-    --data "config.verify_ldap_host=false" \
-    --data "config.attribute=cn" \
-    --data "config.cache_ttl=60" \
-    --data "config.header_type=ldap"
+$ curl -X POST http://localhost:8001/routes/{3bd042f9-6020-4a9d-a394-63d2fab63ea4}/plugins --data "name=ldap-auth" --data "config.hide_credentials=true" --data "config.ldap_host=docker.for.mac.host.internal" --data "config.ldap_port=10389" --data "config.start_tls=false" --data "config.base_dn=dc=example,dc=com" --data "config.verify_ldap_host=false" --data "config.attribute=cn" --data "config.cache_ttl=60" --data "config.header_type=ldap"
 
 Please note above we have replaced the {route_id} in the below command with a route_id (id of a route) that we created before for our service.
 
