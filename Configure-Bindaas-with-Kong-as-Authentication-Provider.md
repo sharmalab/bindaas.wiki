@@ -99,6 +99,11 @@ Via: kong/0.14.0
 
 
 
+
+
+
+
+
 ### Configure the key-auth plugin for the Service with Kong
 
 $ curl -i -X POST --url http://localhost:8001/services/find-service/plugins/ --data 'name=key-auth'
@@ -134,6 +139,7 @@ As you can see, now the call to the API fails when no apikey was given.
 
 
 ### Create a Consumer through the RESTful API
+$ curl -i -X POST --url http://localhost:8001/consumers/ --data "username=Jason"
 
 HTTP/1.1 201 Created
 Date: Tue, 31 Jul 2018 20:04:51 GMT
