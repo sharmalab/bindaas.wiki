@@ -99,7 +99,7 @@ Via: kong/0.14.0
 
 
 
-## Configure Authentication.
+## Configure Authentication for the Service.
 
 You have two options.
 
