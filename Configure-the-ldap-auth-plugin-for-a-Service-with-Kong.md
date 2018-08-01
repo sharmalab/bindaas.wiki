@@ -1,6 +1,6 @@
 ## LDAP Configuration
 
-First, download and configure an LDAP such as [OpenDJ](https://github.com/sharmalab/bindaas/wiki/Configure-OpenDJ) or [Apache DS](https://github.com/sharmalab/bindaas/wiki/Configure-Apache-DS).
+First, download and configure an LDAP such as [OpenDJ](https://github.com/sharmalab/bindaas/wiki/Configure-OpenDJ) or [Apache DS](https://github.com/sharmalab/bindaas/wiki/Configure-Apache-DS). In this page, we are using OpenDJ.
 
 ## Enable the Kong LDAP plugin on a route
 
