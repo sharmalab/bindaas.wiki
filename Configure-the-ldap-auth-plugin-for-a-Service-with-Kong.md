@@ -17,15 +17,15 @@ Also, config.ldap_host is set to docker.for.mac.host.internal and config.ldap_po
 
 $ curl -i -X GET --url http://localhost:8000/ --header 'Host: find-service.com'
 
-  HTTP/1.1 401 Unauthorized
-Date: Tue, 31 Jul 2018 20:03:46 GMT
+HTTP/1.1 401 Unauthorized
+Date: Wed, 01 Aug 2018 16:20:12 GMT
 Content-Type: application/json; charset=utf-8
 Connection: keep-alive
-WWW-Authenticate: Key realm="kong"
+WWW-Authenticate: LDAP realm="kong"
 Server: kong/0.14.0
-Content-Length: 41
+Content-Length: 27
 
-{"message":"No API key found in request"}
+{"message":"Unauthorized"}
 
 
 As you can see, now the call to the API fails when no authentication was given.
