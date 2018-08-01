@@ -4,13 +4,13 @@ First, download and configure an LDAP such as [OpenDJ](https://github.com/sharma
 
 ## Enable the Kong LDAP plugin on a route
 
-$ curl -X POST http://localhost:8001/routes/{6fb0a141-5a99-4329-b600-f29d0635f706}/plugins --data "name=ldap-auth" --data "config.hide_credentials=true" --data "config.ldap_host=docker.for.mac.host.internal" --data "config.ldap_port=10389" --data "config.start_tls=false" --data "config.base_dn=dc=example,dc=com" --data "config.verify_ldap_host=false" --data "config.attribute=cn" --data "config.cache_ttl=60" --data "config.header_type=ldap"
+$ curl -X POST http://localhost:8001/routes/{6fb0a141-5a99-4329-b600-f29d0635f706}/plugins --data "name=ldap-auth" --data "config.hide_credentials=true" --data "config.ldap_host=pradeebans-mbp.wireless.emory.edu" --data "config.ldap_port=10389" --data "config.start_tls=false" --data "config.base_dn=dc=example,dc=com" --data "config.verify_ldap_host=false" --data "config.attribute=cn" --data "config.cache_ttl=60" --data "config.header_type=ldap"
 
 {"created_at":1533140379000,"config":{"header_type":"ldap","timeout":10000,"keepalive":60000,"hide_credentials":true,"ldap_host":"docker.for.mac.host.internal","ldap_port":10389,"start_tls":false,"verify_ldap_host":false,"cache_ttl":60,"anonymous":"","attribute":"cn","base_dn":"dc=example,dc=com"},"id":"935d4685-33a3-4b22-b078-dde1742a9c38","enabled":true,"route_id":"6fb0a141-5a99-4329-b600-f29d0635f706","name":"ldap-auth"}
 
 Please note above we have replaced the {route_id} in the below command with a route_id (id of a route) that we created before for our service.
 
-Also, config.ldap_host is set to docker.for.mac.host.internal and config.ldap_port to 10389, as we use the Apache DS installation in the host.
+Also, config.ldap_host is set to pradeebans-mbp.wireless.emory.edu the fully qualified hostname of the LDAP server and config.ldap_port to 10389, as we use the Apache DS installation in the host.
 
 
 ### Verify that the plugin is properly configured
