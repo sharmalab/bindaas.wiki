@@ -120,6 +120,7 @@ Confirm your installation is successful by the below command:
 
 $ ldapsearch -host pradeebans-mbp.wireless.emory.edu, -port 10389 -binddN cn=example.com --passwd root
 
+$ ldapsearch -h pradeebans-mbp.wireless.emory.edu -p 10389 -D cn=fe,dc=example,dc=com -w smitha
 
 $ ldapwhoami -vvv -h pradeebans-mbp.wireless.emory.edu -p 10389 -D cn=fe,dc=example,dc=com -w smitha
 
