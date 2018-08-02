@@ -20,6 +20,25 @@ You have 2 choices.
 
 Download and install from the repository - https://docs.konghq.com/install/osx/?_ga=2.92884957.1927372678.1533053872-2008063826.1531747033
 
+Configure with Postgres:
+
+$ psql -U postgres
+
+postgres=# CREATE USER kong; CREATE DATABASE kong OWNER kong;
+
+Run the Kong migrations:
+
+$ kong migrations up
+
+Start Kong
+
+$ kong start
+
+Now your Kong is running. Confirm that by,
+
+$ curl -i http://localhost:8001/
+
+
 ### 2. Use Docker images with the help of kong-ldap repository:
 
 $ git clone https://github.com/pradeeban/kong-ldap
