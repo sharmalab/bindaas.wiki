@@ -41,6 +41,8 @@ $ curl -i http://localhost:8001/
 
 ### 2. Use Docker images with the help of kong-ldap repository:
 
+This will install and configure Kong with Postgres in a container.
+
 $ git clone https://github.com/pradeeban/kong-ldap
 
 $ cd kong-ldap
