@@ -64,6 +64,10 @@ To create something using the Admin API, we will use the port 8001, whereas we u
 
 ### Add your Bindaas Service using the Kong Admin API
 
+$ curl -i -X POST --url http://localhost:8001/services/ --data 'name=find-service' --data 'url=http://localhost:9099/services/test/mongo/query/find'
+
+or if you are using Kong in a Docker container:
+
 $ curl -i -X POST --url http://localhost:8001/services/ --data 'name=find-service' --data 'url=http://docker.for.mac.host.internal:9099/services/test/mongo/query/find'
 
 HTTP/1.1 201 Created
