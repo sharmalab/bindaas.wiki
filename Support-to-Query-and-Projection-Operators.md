@@ -49,14 +49,16 @@ Bindaas supports regular expressions [($regex)](https://docs.mongodb.com/manual/
 > {
 	"_operation" : "find" ,
 	"_operation_args" : {
-							"query" : {'item': {$regex: "mp", $options: "i"}},
-							"fields" :{ 'type' : 0 },
-							"skip" : 0,
+							"query" : { 'item' : {$regex: "$item$", $options: "i"}, 'type' : {$regex: "$type$", $options: ""}} ,
+							"fields" :{ '_id' : 0 },
+							"skip" : 1,
 							"limit" : 1000,
 							"sort" : {'qty': -1, '_id':1}
 						}
 }
-                   
+             
+
+    
 
 
 
