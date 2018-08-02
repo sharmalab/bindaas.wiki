@@ -19,7 +19,7 @@ Use the port 10389 as the LDAP Listener port in the configuration.
 
 ### Sample configurations:
 
-Fully Qualified Hostname =  docker.for.mac.host.internal
+Fully Qualified Hostname =  pradeebans-mbp.wireless.emory.edu
 
 LDAP Listener Port = 10389
 
@@ -31,7 +31,7 @@ Root User DN = cn=example.com
 
 Password = root
 
-docker.for.mac.host.internal is NOT set to 127.0.0.1 (or anything else) in /etc/hosts
+pradeebans-mbp.wireless.emory.edu is my wireless interface, automatically picked up by OpenDJ.
 
 You may choose to have Directory Data. You may use an LDIF file such as https://gist.githubusercontent.com/evolve2k/1133500/raw/dd23f0f9b317b3c18ac9337bc44034cefbed328e/ldif
 
@@ -39,6 +39,7 @@ Make sure that the DN matches.
 
 Alternatively, you may also "Import Automatically Generated Sample Data."
 
+Note: When dealing with docker containers, do not attempt to set docker.for.mac.host.internal to 127.0.0.1 (or anything else) in /etc/hosts of the host. That breaks things.
 
 
 ### A sample ldif file
