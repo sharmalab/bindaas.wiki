@@ -114,7 +114,20 @@ To start:
 
 $ bin/start-ds
 
+
+### Management
+
+Once started, you can monitor and configure the system with its user-friendly control panel.
+
 $ bin/control-panel
+
+Use your BindDN and Password accordingly.
+
+I gave the default when I was configuring. So it goes like this:
+
+BindDN: cn=example.com
+
+Password: root
 
 Confirm your installation is successful by the below command:
 
