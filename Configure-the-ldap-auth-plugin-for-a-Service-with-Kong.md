@@ -35,14 +35,34 @@ As you can see, now the call to the API fails when no authentication was given.
 ### Authenticate with an LDAP entry.
 
 
-$ curl -i -X GET --url http://localhost:8000 --header "Host: find-service.com" --header "Authorization: ldap c21pdGhhOnNtaXRoYQ=="
+$ curl -i -X GET --url http://localhost:8000 --header "Host: find-service.com" --header "Authorization: ldap ZmU6c21pdGhh"
 
 
 
-Above, we retrieve the base64 encode of the username:password from a service such as https://www.base64encode.org/
+Above, we retrieve the base64 encode of the cn:password from a service such as https://www.base64encode.org/
 
-Input: smitha:smitha
+Input: fe:smitha
 
-Output: c21pdGhhOnNtaXRoYQ==
+Output: ZmU6c21pdGhh
 
-Here, the username and password are smitha and smitha, respectively, as set from the LDAP (we did it by importing the sample ldif file during the configuration of OpenDJ).
+Here, the cn (the attribute set as config.attribute) and password are fe and smitha, respectively, as set from the LDAP (we did it by importing the sample ldif file during the configuration of OpenDJ).
+
+$ curl -i -X GET --url http://localhost:8000 --header "Host: find-service.com" --header "Authorization: ldap ZmU6c21pdGhh"
+
+HTTP/1.1 200 OK
+Content-Type: application/json
+Transfer-Encoding: chunked
+Connection: keep-alive
+Access-Control-Allow-Origin: *
+Bindaas-version: 3.0.6
+Date: Thu, 02 Aug 2018 14:35:00 GMT
+metadata: {}
+responseTime: 0
+tags: []
+Vendor: CCI Emory University
+Server: Jetty(8.1.7.v20120910)
+X-Kong-Upstream-Latency: 7
+X-Kong-Proxy-Latency: 39
+Via: kong/0.14.0
+
+[{ "item" : "bulk" , "qty" : 1100.0},{ "item" : "bulk" , "qty" : 1100.0},{ "item" : "bulk" , "qty" : 1100.0 , "nu" : 1.0}]
