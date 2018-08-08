@@ -40,7 +40,10 @@ $ kong start -vv
 
 You may need to create a kong configuration file to load Kong with custom configurations:
 
+$ sudo mkdir /etc/kong
+
 $ sudo touch /etc/kong/kong.conf
+
 Now your Kong is running. Confirm that by,
 
 $ curl -i http://localhost:8001/
