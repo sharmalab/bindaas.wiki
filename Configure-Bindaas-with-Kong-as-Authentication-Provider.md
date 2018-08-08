@@ -63,6 +63,10 @@ $ sh buildRun.sh
 
 ## Configure Bindaas services with Kong
 
+First, (optionally) start the Konga dashboard:
+
+More information: https://github.com/pantsel/konga
+
 ### Confirm your Bindaas service works just fine
 
 $ curl http://localhost:9099/services/test/mongo/query/find
