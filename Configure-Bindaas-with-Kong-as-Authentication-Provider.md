@@ -34,6 +34,13 @@ Start Kong
 
 $ kong start
 
+You may choose to start with verbose logs:
+
+$ kong start -vv
+
+You may need to create a kong configuration file to load Kong with custom configurations:
+
+$ sudo touch /etc/kong/kong.conf
 Now your Kong is running. Confirm that by,
 
 $ curl -i http://localhost:8001/
