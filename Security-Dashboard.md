@@ -10,7 +10,7 @@ Authorization Policies
 ----------------------
 
 <span
-class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="assets/images/6619330/6914056.png" class="confluence-embedded-image" width="500" /></span>
+class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="https://user-images.githubusercontent.com/225631/44538540-99963800-a6cf-11e8-8c92-7582ba615436.png" width="1000" /></span>
 
 The Authorize Button is used to add groups to the authorized list. The
 Revoke Button is used to remove groups from having access.
@@ -19,7 +19,7 @@ Group Management
 ----------------
 
 <span
-class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="assets/images/6619330/6914057.png" class="confluence-embedded-image" width="500" /></span>
+class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="https://user-images.githubusercontent.com/225631/44538541-99963800-a6cf-11e8-8f2e-e17b870f190d.png" width="1000" /></span>
 
 The Group Management tab shows a list of existing groups. By clicking
 the View/Edit Members button one can add remove users from that group.
@@ -31,7 +31,7 @@ API-Key Management
 ------------------
 
 <span
-class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="assets/images/6619330/6914058.png" class="confluence-embedded-image" width="500" /></span>
+class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="https://user-images.githubusercontent.com/225631/44538542-99963800-a6cf-11e8-84a0-f542ecda061c.png" width="1000" /></span>
 
 In order for anybody to access Bindaas API, they must have an API-Key.
 It can be issued/revoked by the system-admin by using this feature. In
