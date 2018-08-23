@@ -25,7 +25,7 @@
 -   <span class="TOCOutline">10</span> [Source
     Code](#WritingasimpleMySQLDataProvider-SourceCode)
 
-### [Setup  Bindaas Development Environment](Setting-up-a-Development-Environment-for-Bindaas_6619444.html)
+### [Setup  Bindaas Development Environment](https://github.com/sharmalab/bindaas/wiki/Extending-Bindaas)
 
 ### Create new Plugin Project
 
