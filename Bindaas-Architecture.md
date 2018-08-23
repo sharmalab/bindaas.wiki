@@ -119,7 +119,7 @@ Lifecycle/Workflow
 ------------------
 
 <span
-class="confluence-embedded-file-wrapper"><img src="assets/images/4915244/5079044.png" class="confluence-embedded-image" /></span>
+class="confluence-embedded-file-wrapper"><img src="https://user-images.githubusercontent.com/225631/44537779-a6b22780-a6cd-11e8-857c-8bf6c4986ae2.jpeg" class="confluence-embedded-image" /></span>
 
 The class of Bindaas users falls into one of the following two categories:
 
@@ -141,7 +141,7 @@ Security
     The Bindaas Middleware component secures the REST API using an "API Key" mechanism. API Key is a unique randomly generated string for each user. The API consumers must register with Bindaas using the Web Console to obtain an API Key. In order to register they must first login into the Web Console. Bindaas Web Console supports
     OpenID or LDAP to authenticate them. Once they login successfully for the first time they will be asked to provide a reason for the use of API. Once the request is submitted a designated Bindaas Administrator approves/denies the request and sets an expiration for the API Key. 
 
-If OpenID is used to log in users (which is currently mostly deprecated), Bindaas can be configured to send out email notification to the user requesting access.
+If OpenID is used to log in users (which is deprecated as of Bindaas-3.0.0), Bindaas can be configured to send out an email notification to the user requesting access.
 -   Authorization
 -   Audit
 
