@@ -222,14 +222,23 @@ ldap.dn.pattern=cn\=%s,cn\=Users,dc\=ccibmi,dc\=cci,dc\=emory,dc\=edu
 Configuring Trusted Applications
 --------------------------------
 
-[Detailed
-Documentation](http://imaging.cci.emory.edu/wiki/display/BDS/Trusted+Application+API)
-
 Configuring Security Dashboard to use Rakshak
 ---------------------------------------------
 
-[Detailed
-Documentation](http://imaging.cci.emory.edu/wiki/display/RAKSHAK/2.+Configuring+Security+Dashboard+to+use+Rakshak)
+
+Security Dashboard in AIME/Bindaas by default is configured to use the
+following Identity Service :
+
+``` theme:
+{
+  "rakshakBaseUrl": "http://0.0.0.0:1111/securityTokenService/pure-ldap-service"
+}
+```
+
+To change this , edit the
+`$AIME_HOME/bin/security-dashboard.config.json` file and set the new
+value for `rakshakBaseUrl`
+
 
 Exporting Audit Logs as CSV from OSGi Console
 ---------------------------------------------
