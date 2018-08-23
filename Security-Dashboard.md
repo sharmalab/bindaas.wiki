@@ -66,16 +66,3 @@ to use an API is as follows :
  
 
  
-
-Attachments:
-------------
-
-<img src="assets/images/icons/bullet_blue.gif" width="8" height="8" /> [Screen
-Shot 2014-01-22 at 2.42.16 PM.png](attachments/6619330/6914056.png)
-(image/png)  
-<img src="assets/images/icons/bullet_blue.gif" width="8" height="8" /> [Screen
-Shot 2014-01-22 at 2.48.56 PM.png](attachments/6619330/6914057.png)
-(image/png)  
-<img src="assets/images/icons/bullet_blue.gif" width="8" height="8" /> [Screen
-Shot 2014-01-22 at 2.51.54 PM.png](attachments/6619330/6914058.png)
-(image/png)  
