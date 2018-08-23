@@ -13,7 +13,7 @@
 -   <span class="TOCOutline">7</span>
     [QueryResult](#BindaasDataProviders-QueryResult)
 
-Overview
+Overview<a name="BindaasDataProviders-Overview"></a>
 --------
 
 Bindaas Framework has a pluggable architecture that provides variety of
@@ -32,7 +32,7 @@ non-conventional sources such as web-services.
 
  
 
-Data Provider Interface
+Data Provider Interface<a name="BindaasDataProviders-DataProviderInterface"></a>
 -----------------------
 
 ``` theme:
@@ -126,7 +126,7 @@ non-null `JsonObject` is expected.
 
  
 
-IQueryHandler interface
+IQueryHandler interface<a name="BindaasDataProviders-IQueryHandlerinterface"></a>
 -----------------------
 
 ``` theme:
@@ -209,7 +209,7 @@ Deprecated. Implementers must return a non-null instance of JsonObject.
 
  
 
-ISubmitHandler interface
+ISubmitHandler interface<a name="BindaasDataProviders-ISubmitHandlerinterface"></a>
 ------------------------
 
 ``` theme:
@@ -281,7 +281,7 @@ Deprecated. Implementers must return a non-null instance of JsonObject.
 
  
 
-IDeleteHandler interface
+IDeleteHandler interface<a name="BindaasDataProviders-IDeleteHandlerinterface"></a>
 ------------------------
 
 ``` theme:
@@ -334,7 +334,7 @@ invoked this API.
  It returns an instance of `QueryResult` which encapsulates the result
 of delete api execution. 
 
-Profile
+Profile<a name="BindaasDataProviders-Profile"></a>
 -------
 
 Profile is class declared in bindaas-core-api project, which forms
@@ -383,7 +383,7 @@ belonging to this Profile is invoked. It
 references `IProvider.getId()/IProvider.getVersion()` field to lookup
 Data Providers.
 
-QueryResult
+QueryResult<a name="BindaasDataProviders-QueryResult"></a>
 -----------
 
 The QueryResult class encapsulates result of api(query,submit and
