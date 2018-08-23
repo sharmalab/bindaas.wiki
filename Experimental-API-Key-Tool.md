@@ -5,8 +5,7 @@ This tool maybe used to reset expiration date of an existing API-Key
 Installation
 ------------
 
-Download [api-key.jar](attachments/7667762/7831554.jar) and drop it in
-$BINDAAS\_HOME/bundles/pickup directory
+Download [api-key.jar.zip](https://github.com/sharmalab/bindaas/files/2316254/apikey.jar.zip) and retrieve api-key.jar from the zip. Now drop the api-key.jar into $BINDAAS\_HOME/bundles/pickup directory. 
 
 Verify Installation
 -------------------
