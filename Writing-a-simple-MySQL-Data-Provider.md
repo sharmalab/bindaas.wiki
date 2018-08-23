@@ -3,8 +3,7 @@
 -   <span class="TOCOutline">2</span> [Create new Plugin
     Project](#WritingasimpleMySQLDataProvider-CreatenewPluginProject)
     -   <span class="TOCOutline">2.1</span> [Create directory for spring
-        bean
-        definitions](#WritingasimpleMySQLDataProvider-Createdirectoryforspringbeandefinitions)
+        bean definitions](#WritingasimpleMySQLDataProvider-Createdirectoryforspringbeandefinitions)
     -   <span class="TOCOutline">2.2</span> [Edit MANIFEST
         entries](#WritingasimpleMySQLDataProvider-EditMANIFESTentries)
 -   <span class="TOCOutline">3</span> [Bundle
@@ -25,9 +24,9 @@
 -   <span class="TOCOutline">10</span> [Source
     Code](#WritingasimpleMySQLDataProvider-SourceCode)
 
-### [Setup  Bindaas Development Environment](https://github.com/sharmalab/bindaas/wiki/Extending-Bindaas)
+### [Setup  Bindaas Development Environment](https://github.com/sharmalab/bindaas/wiki/Extending-Bindaas) <a name="WritingasimpleMySQLDataProvider-SetupBindaasDevelopmentEnvironment"></a>
 
-### Create new Plugin Project
+### Create new Plugin Project <a name="WritingasimpleMySQLDataProvider-CreatenewPluginProject"></a>
 
 In Eclipse, start by creating a new `Plugin-in Project`. Go with the
 default configuration but remember to change
@@ -36,7 +35,7 @@ second window you will be asked to specify the name of the Activator
 class. This must be a fully qualified name. For this exercise, we will
 name it `edu.emory.cci.sample.mysql.bundle.Activator.`
 
-#### Create directory for spring bean definitions
+#### Create directory for spring bean definitions <a name="WritingasimpleMySQLDataProvider-Createdirectoryforspringbeandefinitions"></a>
 
 Bindaas relies on spring-framework for managing application beans.
 Although, it is not mandatory, but as a matter of consistency all
@@ -44,7 +43,7 @@ Bindaas projects should use spring to manage lifecycle of application
 beans. The spring-framework is configured to pickup any \*.xml file
 under `$PROJECT_HOME/META-INF/spring` directory. Create this directory. 
 
-#### Edit MANIFEST entries
+#### Edit MANIFEST entries <a name="WritingasimpleMySQLDataProvider-EditMANIFESTentries"></a>
 
 After creating a brand new project, <span
 style="color: rgb(0,0,255);">`$PROJECT_HOME/META-INF/MANIFEST.MF` </span><span
@@ -153,7 +152,7 @@ Import-Package: com.google.gson;version="2.1.0",
 
  
 
-### Bundle Activator
+### Bundle Activator <a name="WritingasimpleMySQLDataProvider-BundleActivator"></a>
 
 The bundle activator is the entry point of the project. It is invoked by
 OSGi framework when the bundle is started. The `start` method is called
@@ -178,7 +177,7 @@ public class Activator implements BundleActivator {
     }
 ```
 
-### Write SimpleMySQLDataProvider
+### Write SimpleMySQLDataProvider <a name="WritingasimpleMySQLDataProvider-Testing"></a>
 
 In order to proceed, we will need the JDBC driver for MySQL database in
 project's classpath. Since, it is not available for import from other
@@ -298,7 +297,7 @@ public JsonObject getDocumentation() {
 
  
 
-Line 8 : Notice that dataSourceProps  is casted to an instance of
+Line 8: Notice that dataSourceProps  is casted to an instance of
 DataSourceConfiguration. DataSourceConfiguration is a class that models
 the information required to configure the Data Provider. This
 information comes from the query author when a new Data Provider
@@ -317,7 +316,7 @@ public class DataSourceConfiguration {
     @Expose private String url;
 ```
 
-### Write QueryHandler
+### Write QueryHandler <a name="WritingasimpleMySQLDataProvider-WriteQueryHandler"></a>
 
 The QueryHandler must implement
 the `edu.emory.cci.bindaas.framework.api.IQueryHandler `interface.
@@ -426,7 +425,7 @@ public QueryResult query(JsonObject dataSource,JsonObject outputFormatProps, Str
     }
 ```
 
-### Write DeleteHandler
+### Write DeleteHandler <a name="WritingasimpleMySQLDataProvider-WriteDeleteHandler"></a>
 
 Writing a DeleteHandler is similar to QueryHandler, except one does not
 have to deal with outputFormats. Conceptually, DeleteHandler represents
@@ -464,7 +463,7 @@ public class DeleteHandler implements IDeleteHandler {
 }
 ```
 
-### Spring Bean Configuration
+### Spring Bean Configuration <a name="WritingasimpleMySQLDataProvider-SpringBeanConfiguration"></a>
 
 After writing all the classes the final step is to create a spring bean
 configuration file that will take care of initializing all bean
@@ -493,9 +492,9 @@ follows:
 </beans>
 ```
 
-### Testing
+### Testing <a name="WritingasimpleMySQLDataProvider-Testing"></a>
 
-### Exporting project as osgi bundle from eclipse
+### Exporting project as osgi bundle from eclipse <a name="WritingasimpleMySQLDataProvider-Exportingprojectasosgibundlefromeclipse"></a>
 
 After exporting the project as an OSGi bundle one can deploy this plugin
 by placing it under <span
@@ -503,7 +502,7 @@ style="color: rgb(0,0,255);">`$BINDAAS_DIST_HOME/bundles/pickup`</span> directo
 Although Bindaas supports hot deployment it is recommended to restart
 Bindaas after the installing any new plugin.
 
-### Source Code
+### Source Code <a name="WritingasimpleMySQLDataProvider-SourceCode"></a>
 
 The source code of this demo can be found in the Bindaas repository
 under : <span
