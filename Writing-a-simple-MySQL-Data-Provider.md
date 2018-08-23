@@ -55,10 +55,6 @@ as follows. NOTE: You can edit these files directly from the tab
 
  
 
- <span class="collapse-source expand-control"><span
-class="expand-control-icon icon"> </span><span
-class="expand-control-text">Expand source</span></span>
-
 ``` theme:
 Import-Package: com.google.gson;version="2.1.0",
 
@@ -106,10 +102,6 @@ Putting it all together, the final MANIFEST file should look something
 like :
 
  
-
- <span class="collapse-source expand-control"><span
-class="expand-control-icon icon"> </span><span
-class="expand-control-text">Expand source</span></span>
 
 ``` theme:
 Manifest-Version: 1.0
