@@ -28,6 +28,8 @@
 
 ### Create new Plugin Project <a name="WritingasimpleMySQLDataProvider-CreatenewPluginProject"></a>
 
+This [screencast](https://www.youtube.com/watch?v=qwY6dfdXbww) provide more information. However, be aware that it is outdated.
+
 In Eclipse, start by creating a new `Plugin-in Project`. Go with the
 default configuration but remember to change
 the `Target Platform` to `Equinox`. As you go through the wizard, in the
@@ -182,6 +184,10 @@ public class Activator implements BundleActivator {
 In order to proceed, we will need the JDBC driver for MySQL database in
 project's classpath. Since, it is not available for import from other
 OSGi bundles, we shall embed the jar directly into the project.
+
+For more information, follow this [screencast](https://youtu.be/WGKgNAD7FPw).
+
+
 
 1.  Copy the mysql-connector-java-3.0.16-ga-bin.jar into the project's
     home directory
@@ -493,8 +499,10 @@ follows:
 ```
 
 ### Testing <a name="WritingasimpleMySQLDataProvider-Testing"></a>
+For detailed instructions, please follow this [screencast](https://youtu.be/S8juo0Dx68I).
 
 ### Exporting project as osgi bundle from eclipse <a name="WritingasimpleMySQLDataProvider-Exportingprojectasosgibundlefromeclipse"></a>
+For detailed instructions, please follow this [screencast](https://youtu.be/QLGQo46ByKU).
 
 After exporting the project as an OSGi bundle one can deploy this plugin
 by placing it under <span
