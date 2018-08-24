@@ -6,5 +6,7 @@ This page provides a list of related blog posts. Please note that these posts we
 
 3. [Comparison of Security Techniques for RESTful Services](https://github.com/sharmalab/bindaas/wiki/%5BBlog%5D-Comparison-of-Security-Techniques-for-RESTful-Services)
 
+4. [MongoPACS on EC2 vs DICOM PACS](https://github.com/sharmalab/bindaas/wiki/%5BBlog%5D-MongoPACS-on-EC2-vs-DICOM-PACS)
+
  
 
