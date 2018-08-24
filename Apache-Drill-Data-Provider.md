@@ -102,7 +102,7 @@ For each of the Mongo Server, define the storage plugin separately in
 Drill.
 
 <span
-class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="assets/images/10125361/10125357.png" title="Multiple definition of Mongo Storage Plugin, pointing to various Mongo deployments" alt="Multiple definition of Mongo Storage Plugin, pointing to various Mongo deployments" class="confluence-embedded-image" height="250" /></span>
+class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="https://user-images.githubusercontent.com/225631/44588870-ec7df700-a784-11e8-8624-8ec55f366de3.png" title="Multiple definition of Mongo Storage Plugin, pointing to various Mongo deployments" alt="Multiple definition of Mongo Storage Plugin, pointing to various Mongo deployments" class="confluence-embedded-image" height="500" /></span>
 
  
 
@@ -125,7 +125,7 @@ Query Through the Query Browser
  
 
 <span
-class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="assets/images/10125361/10125360.png" title="Querying from the multiple Mongo Deployments and UNION them to the results" alt="Querying from the multiple Mongo Deployments and UNION them to the results" class="confluence-embedded-image" height="250" /></span>
+class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="https://user-images.githubusercontent.com/225631/44588872-ed168d80-a784-11e8-9adf-8930f053792b.png" title="Querying from the multiple Mongo Deployments and UNION them to the results" alt="Querying from the multiple Mongo Deployments and UNION them to the results" class="confluence-embedded-image" height="500" /></span>
 
 *select last\_name as id from mongo.employee.empinfo  
 union all  
