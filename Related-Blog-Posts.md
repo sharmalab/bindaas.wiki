@@ -1,11 +1,8 @@
 This page provides a listed archive of Bindaas blog posts. please note some of these posts may have been outdated.
 
-</span> <span class="blogHeading">
-<a href="/wiki/display/BDS/2014/01/27/Configuring+Jetty+for+handling+heavy+server+load" class="blogHeading">Configuring Jetty for handling heavy server load</a>
-</span>
 
-<span class="unknown-user">Unknown User (nadirsaghar)</span> posted on
-Jan 27, 2014
+
+# Configuring Jetty for handling heavy server load
 
 Jetty can be configured to handle the server load more efficiently by
 changing the default ThreadPool queue size as shown below:
@@ -13,28 +10,86 @@ changing the default ThreadPool queue size as shown below:
 Edit the following
 file <a href="https://bitbucket.org/BMI/bindaas/src/9fc8b289987da11581b8f76f837556478ca53956/source/projects/core/bindaas-commons-cxf-wrapper/src/edu/emory/cci/bindaas/commons/cxf/ResourceScanner.java?at=master#cl-96" class="uri external-link">https://bitbucket.org/BMI/bindaas/src/9fc8b289987da11581b8f76f837556478ca53956/source/projects/core/bindaas-commons-cxf-wrapper/src/edu/emory/cci/bindaas/commons/cxf/ResourceScanner.java?at=master#cl-96</a>
 
- 
+``` theme:
+package edu.emory.cci.bindaas.commons.cxf;
+.....
+.....
+public class ResourceScanner implements ServiceListener , EventHandler {
+ 
+    private synchronized void  addResource(ServiceReference<?> srf)
+    {
+        Object serviceObj = bundleContext.getService(srf);
+        String name = (String) srf.getProperty(JAX_RS_SERVICE_NAME);
+        if(serviceObj!=null && name!=null && !resourceContexts.containsKey(name))
+        {
+            try {
+                 
+                String publishAddress = (String) srf.getProperty(JAX_RS_SERVICE_ADDRESS);
+                 
+                Long serviceId =  (Long) srf.getProperty("service.id");
+                @SuppressWarnings("unchecked")
+                List<RequestHandler> listOfRequestHandlers = (List<RequestHandler>) srf.getProperty(JAX_RS_PROVIDER);
+                @SuppressWarnings("unchecked")
+                List<Interceptor<? extends Message>> listOfPhaseInInterceptors = (List<Interceptor<? extends Message>>) srf.getProperty(JAX_RS_IN_INTERCEPTOR);
+                @SuppressWarnings("unchecked")
+                List<Interceptor<? extends Message>> listOfPhaseOutInterceptors = (List<Interceptor<? extends Message>>) srf.getProperty(JAX_RS_OUT_INTERCEPTOR);
+                 
+                JAXRSServerFactoryBean sf = new JAXRSServerFactoryBean();
+                sf.setAddress(publishAddress);
+                sf.setServiceBeanObjects(serviceObj);
+                 
+                if(listOfPhaseInInterceptors!=null)
+                    sf.setInInterceptors(listOfPhaseInInterceptors);
+                 
+                if(listOfPhaseOutInterceptors!=null)
+                    sf.setOutInterceptors(listOfPhaseOutInterceptors);
+                 
+                if(listOfRequestHandlers!=null)
+                    sf.setProviders(listOfRequestHandlers);
+                 
+                Server server = sf.create();
+                 
+                /** New Code Begin **/
+                org.eclipse.jetty.server.Server jettyServer = org.eclipse.jetty.server.Server.class.cast(server);
+                jettyServer.getThreadPool.setMinThreads(MIN_THREADS);
+                jettyServer.getThreadPool.setMaxThreads(MAX_THREADS);
+                /** New Code Ends **/
+                ResourceContext resourceContext = new ResourceContext();
+                resourceContext.setBundleId(srf.getBundle().getBundleId());
+                resourceContext.setServer(server);
+                resourceContext.setEndpointUrl(publishAddress);
+                resourceContext.setServerStarted(new Date());
+                resourceContext.setServiceId(serviceId);
+                resourceContext.setName(name);
+                resourceContexts.put(name, resourceContext);
+                log.info(String.format("Started service [%s] at [%s]", name , publishAddress));
+            }
+            catch(Exception e)
+            {
+                log.error("Failed to start the endpoint" , e);
+            }
+        }
+        else
+        {
+            log.warn("Service not available from Reference. Cannot create ResourceContext");
+        }
+    }
+    
+```
 
-MIN\_THREADS and MAX\_THREADS should be chosen appropriately. For more
+MIN_THREADS and MAX_THREADS should be chosen appropriately. For more
 details
 read <a href="http://wiki.eclipse.org/Jetty/Howto/High_Load#Load_Generation_for_Load_Testing" class="uri external-link">http://wiki.eclipse.org/Jetty/Howto/High_Load#Load_Generation_for_Load_Testing</a>
 
 [Edit](/wiki/pages/editblogpost.action?pageId=6619385)
 
-<span class="logoBlock">
-<a href="%20%20%20%20/wiki/display/~nadirsaghar%0A" class="userLogoLink"><img src="assets/images/icons/profilepics/Avatar-3.png" title="nadirsaghar" alt="User icon: nadirsaghar" class="userLogo logo" /></a>
-</span> <span class="blogHeading">
-<a href="/wiki/pages/viewpage.action?pageId=4915639" class="blogHeading">OAuth Vs OpenID - What,Why and When?</a>
-</span>
 
-<span class="unknown-user">Unknown User (nadirsaghar)</span> posted on
-Jun 14, 2013
-
+# OAuth Vs OpenID - What, Why and When?
 I see a blatant misconception, confusion and lack of understanding of
-the two widely used open standards for web : OAuth and OpenID , that I
+the two widely used open standards for web: OAuth and OpenID, that I
 am compelled to write this blog and hopefully clear some doubts. 
 
-What is OpenID ?
+What is OpenID?
 ----------------
 
 Taken directly from the official
@@ -55,7 +110,7 @@ Taken directly from the official
 
 Have you ever decided not to use the services on a website just because
 they were asking you to create a profile, choose a username and
-password, validate your email , and so on ? Well, you are not alone.
+password, validate your email, and so on? Well, you are not alone.
 Creating thousands and accounts and remembering username/password on
 each of them is a nightmare, not just from manageability perspective but
 also from security. Most users will end up choosing the same
@@ -77,42 +132,40 @@ can  concentrate on the business purpose they are serving.
 
 ###### How does it work?
 
-Let's assume your OpenID provider is Google. The following excerpt is
-directly taken from their
-<a href="https://developers.google.com/google-apps/sso/openid_reference_implementation" class="external-link">website</a>.
+Let's assume your OpenID provider is Google.
 
 <span
 class="confluence-embedded-file-wrapper"><img src="https://developers.google.com/google-apps/sso/openid_workflow_vertical.gif" class="confluence-embedded-image confluence-external-resource" /></span>
 
-> This image illustrates the following steps.
+> This consists of the following steps.
 >
->                  1.The web application asks the end user to log in by
+>                  1. The web application asks the end user to log in by
 > offering a set of log-in options, including Google Apps accounts.  
->                  2.The user selects to sign in using a Google Apps
+>                  2. The user selects to sign in using a Google Apps
 > account.  
->                  3.The web application performs discovery as defined
-> in the documentation to find location of the XRDS document.  
->                  4.Google returns an XRDS document, which contains the
+>                  3. The web application performs discovery as defined
+> in the documentation to find the location of the XRDS document.  
+>                  4. Google returns an XRDS document, which contains the
 > Google Apps (hosted) domain endpoint address.  
->                  5.The web application sends a login authentication
+>                  5. The web application sends a login authentication
 > request (optionally with OAuth parameters) to the provided endpoint
 > address.  
->                  6.This action redirects the user to a Google Apps
+>                  6. This action redirects the user to a Google Apps
 > account Federated Login page.  
->                  7.The user signs into their Google Apps account.
+>                  7. The user signs into their Google Apps account.
 > Google Apps then displays a confirmation page and asks the user to
 > confirm or reject a set of authentication requests by the web
 > application. If the web application is using OpenID+OAuth, the user is
 > also asked to approve access to a specific set of Google Apps
 > services.  
-> Note: In some circumstances the login step or the approval step (or
+> Note: In some circumstances, the login step or the approval step (or
 > both) may be skipped.
 >
->                  8.If the user approves the authentication, Google
-> returns the user to the web application, and supplies a persistent,
+>                  8. If the user approves the authentication, Google
+> returns the user to the web application and supplies a persistent,
 > opaque identifier that the application can use to recognize the user.
 > For OpenID+OAuth, an authorized request token is also returned.  
->                  9.The web application uses the Google-supplied
+>                  9. The web application uses the Google-supplied
 > identifier to recognize the user and allow access to application
 > features and data. For OpenID+OAuth, the web application uses the
 > request token to continue the OAuth sequence (at step 7) and gain
@@ -203,16 +256,13 @@ their Facebook account</span>**
 **<span class="underline">  
 </span>**
 
-<span
-class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="assets/images/4915639/5079063.png" class="confluence-embedded-image confluence-content-image-border" width="1541" height="197" /></span>
+
 
 Users are not required to hand over their Facebook credentials<span
 style="font-size: 10.0pt;line-height: 13.0pt;">. Instead, they will be
 redirected to Facebook's website where they will see a familiar login
 window</span>
 
-<span
-class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="assets/images/4915639/5079061.png" class="confluence-embedded-image" width="500" /></span>
 
 <span
 class="aui-icon aui-icon-small aui-iconfont-info confluence-information-macro-icon"></span>
@@ -227,8 +277,7 @@ leaving the choice of implementation to the developers.
 **<span class="underline">Step 3:  After successfully login in, the user
 is asked to authorize FriendSight</span>**
 
-<span
-class="confluence-embedded-file-wrapper"><img src="assets/images/4915639/5079064.png" class="confluence-embedded-image" /></span>
+
 
 The user can choose what information he wants to allow. He can be sure
 that only that much information and no more will be provided by Facebook
@@ -242,10 +291,7 @@ FriendSight</span>**
 **<span class="underline">  
 </span>**
 
-<span
-class="confluence-embedded-file-wrapper"><img src="assets/images/4915639/5079065.png" class="confluence-embedded-image confluence-content-image-border" /></span>
-
-Behind the scenes , FriendSight has obtained an authorization token from
+Behind the scenes, FriendSight has obtained an authorization token from
 Facebook. This token encapsulates all permissions user has granted which
 will let it communicate with Facebook API
 
@@ -310,18 +356,9 @@ keeping in mind the usage scenario, complexity of the system and most
 importantly the technology supported by the Identity Providers or
 Authorization Servers.
 
-[Edit](/wiki/pages/editblogpost.action?pageId=4915639)  · 
 
--   <a href="/wiki/label/visible_on_dashboard" class="aui-label-split-main">visible_on_dashboard</a>
 
-<span class="logoBlock">
-<a href="%20%20%20%20/wiki/display/~nadirsaghar%0A" class="userLogoLink"><img src="assets/images/icons/profilepics/Avatar-3.png" title="nadirsaghar" alt="User icon: nadirsaghar" class="userLogo logo" /></a>
-</span> <span class="blogHeading">
-<a href="/wiki/display/BDS/2012/12/17/Comparison+of+Security+Techniques+for+RESTful+Services" class="blogHeading">Comparison of Security Techniques for RESTful Services</a>
-</span>
-
-<span class="unknown-user">Unknown User (nadirsaghar)</span> posted on
-Dec 17, 2012
+# Comparison of Security Techniques for RESTful Services
 
 There are a lot of standards for describing how security should be
 performed for SOAP based web-services but none when it comes to REST.
@@ -429,21 +466,13 @@ handling user credentials themselves.
 The best example of API keys in action is
 <a href="http://docs.amazonwebservices.com/AmazonS3/latest/dev/RESTAuthentication.html" class="external-link">Amazon's S3 REST Security.</a>
 They use a concept of secret-key( much like api-key) , linked to the
-user's account , that is used to digitally sign each request(parameters)
+user's account, that is used to digitally sign each request(parameters)
 and generate a code. This code is passed along with the API call. The
 Amazon S3's server computes the code using the same secret-key and
 request parameters. If they match request is accepted otherwise denied.
 
-[Edit](/wiki/pages/editblogpost.action?pageId=2654243)
 
-<span class="logoBlock">
-<a href="%20%20%20%20/wiki/display/~ashish%0A" class="userLogoLink"><img src="assets/images/589880/983079.jpg" title="ashish" alt="User icon: ashish" class="userLogo logo" /></a>
-</span> <span class="blogHeading">
-<a href="/wiki/display/BDS/2012/11/06/MongoPACS+on+EC2+vs+DICOM+PACS" class="blogHeading">MongoPACS on EC2 vs DICOM PACS</a>
-</span>
-
-<span class="unknown-user">Unknown User (ashish)</span> posted on Nov
-06, 2012
+# MongoPACS on EC2 vs DICOM PACS
 
 DICOM PACS Setup on EC2
 
