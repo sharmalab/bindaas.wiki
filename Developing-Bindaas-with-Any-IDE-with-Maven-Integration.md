@@ -80,54 +80,12 @@ Make sure to have the trailing "/" at the end of URL as shown above.
 
 Once you have created a project using the "Create Project" command, you
 may define the data providers for the project at
-http://localhost:8080/dashboard/workspace/{project\_name}
+http://localhost:8080/dashboard/workspace/{project_name}
 
  
 
 You may choose a database such as a MySQL or MongoDB databases, or use
 an HTTP provider.
-
- 
-
-Once the data provider is defined, queries could be created from the
-respective listing page of the data provider, 
-
-http://localhost:8080/dashboard/{project\_name}/{data\_provider\_name}/createQueryEndpoint.action
-
- 
-
-The query could be a simple sql query such as,
-
-select \* from states
-
- 
-
-<table>
-<colgroup>
-<col style="width: 100%" />
-</colgroup>
-<tbody>
-<tr class="odd">
-<td style="text-align: center;"><p><a href="http://2.bp.blogspot.com/-CuSvRnguylU/U16ROLlo4GI/AAAAAAAABr0/itLmLRsL0eM/s1600/tryme.png" class="external-link"><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="https://2.bp.blogspot.com/-CuSvRnguylU/U16ROLlo4GI/AAAAAAAABr0/itLmLRsL0eM/s1600/tryme.png" class="confluence-embedded-image confluence-external-resource" height="250" /></span></a></p></td>
-</tr>
-<tr class="even">
-<td style="text-align: center;"><p>&quot;Try Me&quot; on a simple mysql data provider.</p></td>
-</tr>
-</tbody>
-</table>
-
- 
-
- 
-
- 
-
-Created queries could be viewed from
-http://localhost:8080/dashboard/{project\_name}/{data\_provider\_name}/query/{query\_name} 
-
- 
-
-"Try Me" option could be used to view the outputs of the query.
 
  
 
