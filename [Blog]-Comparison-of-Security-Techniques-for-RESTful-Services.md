@@ -1,8 +1,8 @@
 There are a lot of standards for describing how security should be
 performed for SOAP based web-services but none when it comes to REST.
-Due to the lack of common standard , the developers building RESTful
+Due to the lack of common standard, the developers building RESTful
 services are tasked with researching ways of securing them. There
-are plethora of options available , some more appealing than others and
+are plethora of options available, some more appealing than others and
 it is easy to get confused while choosing the right approach suited for
 your use-case. This blog post aims to provide a comparison of these
 techniques, their pros and cons and their applicability.
@@ -12,7 +12,7 @@ techniques, their pros and cons and their applicability.
 This is the most straightforward way of securing a REST service. The
 user credentials are supplied with each request in the "Authorization"
 header. The credential "username/password" is encoded and embedded in
-the HTTP header. Since it is encoded and not encrypted , for meaningful
+the HTTP header. Since it is encoded and not encrypted, for meaningful
 security the request should go over a secure channel using SSL.
 
  
@@ -33,13 +33,13 @@ security the request should go over a secure channel using SSL.
 
 WS-Trust/Security describes how federated authentication should be
 performed in web-services. A Security Token Service(STS) is responsible
-for issuing,validating and revoking security tokens for a  client
+for issuing, validating and revoking security tokens for a  client
 application. The client must first obtain a token from STS before
 requesting the web-service. STS issues a security token (SAML) after
-validating the client credentials. This time sensitive token is
+validating the client credentials. This time-sensitive token is
 presented by the client with each request to the web-service. The
 web-service validates this token by making a call to the STS. After
-receiving a positive response from the STS , the request is processed.
+receiving a positive response from the STS, the request is processed.
 The security token is embedded in the SOAP message header. 
 
 The same model can be applied to work with REST. One thing to remember
@@ -56,7 +56,7 @@ to use it.
 
 ###### Pros
 
--   Consistent Standards based approach to secure web-service be it SOAP
+-   Consistent Standards-based approach to secure web-service be it SOAP
     or REST.
 -   Federated Access with STS.
 -   Doesn't require handling of user credentials.
@@ -65,7 +65,7 @@ to use it.
 
 -   Setup requires deploying a separate Security Token Service
     configured against an Identity Provider
--   Significant overhead involved in obtaining/validating token with
+-   A significant overhead is involved in obtaining/validating token with
     each request.
 
 #### API Keys
@@ -110,35 +110,4 @@ Amazon S3's server computes the code using the same secret-key and
 request parameters. If they match request is accepted otherwise denied.
 
 
-# MongoPACS on EC2 vs DICOM PACS
 
-DICOM PACS Setup on EC2
-
- 
-
-Setup Amazon EC2 RDS — RDS Setup: User '**root**' Password:
-'**password**' Database: **pacsdb** Security Group: **Same as EC2**
-
- 
-
- 
-
-From EC2 instance:
-
-    mysql -uroot -ppassword -h ashishpacs.c6yndonnachr.us-east-1.rds.amazonaws.com pacsdb
-
-On MySQL
-
-    mysql> CREATE USER 'dicom'@'%' IDENTIFIED BY 'password';
-
-    mysql> grant all on pacsdb.* to 'dicom'@'%' identified by 'password';
-
-    mysql> \q
-
-Now on EC2:
-
-    mysql -u dicom -ppassword -h ashishpacs.c6yndonnachr.us-east-1.rds.amazonaws.com pacsdb
-
-    Provide this info to DCM4CHEE
-
- 
