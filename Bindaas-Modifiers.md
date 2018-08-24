@@ -8,6 +8,7 @@
     interface](#BindaasModifiers-IQueryResultModifierinterface)
 -   <span class="TOCOutline">5</span> [ISubmitPayloadModifier
     interface](#BindaasModifiers-ISubmitPayloadModifierinterface)
+-   <span class="TOCOutline">6</span> [More Information](#BindaasModifiers-Information)
 
 Overview<a name="BindaasModifiers-Overview"></a>
 --------
@@ -142,3 +143,11 @@ of the request. Contains information about the user who invoked this API
 QRM
 
 The method returns the modified data object.
+
+
+More Information<a name="BindaasModifiers-Information"></a>
+--------------------------------
+[Writing a Query Modifier](https://github.com/sharmalab/bindaas/wiki/Writing-a-Query-Modifier) 
+[Writing a Query Result Modifier](https://github.com/sharmalab/bindaas/wiki/Writing-a-Query-Result-Modifier) 
+[Writing a Payload Modifier](https://github.com/sharmalab/bindaas/wiki/Writing-a-Payload-Modifier) 
+[Testing and distributing modifiers](https://github.com/sharmalab/bindaas/wiki/Testing-and-distributing-modifiers) 
