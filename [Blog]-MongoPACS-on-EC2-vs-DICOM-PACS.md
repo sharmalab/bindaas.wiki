@@ -25,6 +25,7 @@ Now on EC2:
 
     mysql -u dicom -ppassword -h ashishpacs.c6yndonnachr.us-east-1.rds.amazonaws.com pacsdb
 
-    Provide this info to DCM4CHEE
+
+Provide this info to DCM4CHEE.
 
  
