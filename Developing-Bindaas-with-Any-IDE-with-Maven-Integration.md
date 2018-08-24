@@ -3,15 +3,11 @@ such as IntelliJ IDEA, Eclipse, and all the Java IDEs that support Maven project
 
  
 
-Given below is a detailed transcript of what is executed in the above
-screencast on checking out, building, running, and developing Bindaas
-with Git, Maven, and IntelliJ IDEA. Please note that at the time of this screencast, the master branch was still tightly coupled with Eclipse IDE, and we had a separate branch maven-restructure to support all the IDEs. However, currently, the changes are already in the master branch.
-
  
 
 <a href="http://1.bp.blogspot.com/-uL2_8Y5pD5U/U16O9qpyWTI/AAAAAAAABro/Vgtu0QIGe3Y/s1600/createProject.png" class="external-link"><span class="confluence-embedded-file-wrapper confluence-embedded-manual-size"><img src="https://1.bp.blogspot.com/-uL2_8Y5pD5U/U16O9qpyWTI/AAAAAAAABro/Vgtu0QIGe3Y/s1600/createProject.png" class="confluence-embedded-image confluence-external-resource" height="500" /></span></a>
 
-Create Project in Bindaas
+
 
  
 
