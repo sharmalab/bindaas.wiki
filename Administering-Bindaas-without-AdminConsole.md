@@ -20,9 +20,7 @@ changed to configure Bindaas.
     Audit](#AdministeringBindaaswithoutAdminConsole-Enable/DisableAudit)
 -   <span class="TOCOutline">8</span> [Changing Authorization
     Provider](#AdministeringBindaaswithoutAdminConsole-ChangingAuthorizationProvider)
--   <span class="TOCOutline">9</span> [Changing Audit Provider ( Not
-    recommended
-    )](#AdministeringBindaaswithoutAdminConsole-ChangingAuditProvider(Notrecommended))
+-   <span class="TOCOutline">9</span> [Changing Audit Provider (Not recommended)](#AdministeringBindaaswithoutAdminConsole-ChangingAuditProvider(Notrecommended))
 -   <span class="TOCOutline">10</span> [Changing Default Admin Password
     for
     AdminConsole](#AdministeringBindaaswithoutAdminConsole-ChangingDefaultAdminPasswordforAdminConsole)
