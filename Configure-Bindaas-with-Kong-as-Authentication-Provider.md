@@ -84,33 +84,35 @@ http://172.20.11.223:9099/services/v4
 
 ### Add your Bindaas Service using the Kong Admin API
 
-$ curl -i -X POST --url http://localhost:8001/services/ --data 'name=v4' --data 'url=http://172.20.11.223:9099/services/v4'
+$ curl -i -X POST --url http://localhost:8001/services/ --data 'name=radiology' --data 'url=http://172.20.11.223:9099/services/v4'
 
 HTTP/1.1 201 Created
-Date: Thu, 16 Aug 2018 12:59:56 GMT
+Date: Fri, 31 Aug 2018 14:33:41 GMT
 Content-Type: application/json; charset=utf-8
 Connection: keep-alive
 Access-Control-Allow-Origin: *
 Server: kong/0.14.0
-Content-Length: 262
+Content-Length: 269
 
-{"host":"172.20.11.223","created_at":1534424396,"connect_timeout":60000,"id":"16209f88-1e0a-4a80-bfdc-ba32d867b5ac","protocol":"http","name":"v4","read_timeout":60000,"port":9099,"path":"\/services\/v4","updated_at":1534424396,"retries":5,"write_timeout":60000}
+{"host":"172.20.11.223","created_at":1535726021,"connect_timeout":60000,"id":"b1e62870-17ce-41e4-835a-d569c8a9e979","protocol":"http","name":"radiology","read_timeout":60000,"port":9099,"path":"\/services\/v4","updated_at":1535726021,"retries":5,"write_timeout":60000}
+
 
 ### Add a Route for the Service
 
 Make sure the path of the service matches the path of the route.
 
-$ curl -i -X POST --url http://localhost:8001/services/v4/routes --data 'paths=/services/v4'
+$ curl -i -X POST --url http://localhost:8001/services/radiology/routes --data 'paths=/radiology'
 
 HTTP/1.1 201 Created
-Date: Thu, 16 Aug 2018 13:33:43 GMT
+Date: Fri, 31 Aug 2018 14:36:05 GMT
 Content-Type: application/json; charset=utf-8
 Connection: keep-alive
 Access-Control-Allow-Origin: *
 Server: kong/0.14.0
-Content-Length: 293
+Content-Length: 290
 
-{"created_at":1534426423,"strip_path":true,"hosts":null,"preserve_host":false,"regex_priority":0,"updated_at":1534426423,"paths":["\/services\/v4"],"service":{"id":"16209f88-1e0a-4a80-bfdc-ba32d867b5ac"},"methods":null,"protocols":["http","https"],"id":"96ef67b6-6777-45ed-a221-203679ee6cc8"}
+{"created_at":1535726165,"strip_path":true,"hosts":null,"preserve_host":false,"regex_priority":0,"updated_at":1535726165,"paths":["\/radiology"],"service":{"id":"b1e62870-17ce-41e4-835a-d569c8a9e979"},"methods":null,"protocols":["http","https"],"id":"d696570c-7404-4ed4-8852-91c9a72065bb"}
+
 
 
 ### Forward your requests through Kong
@@ -121,11 +123,10 @@ $ curl http://172.20.11.223:9099/services/v4/SharedList/query/ContentsByName?nam
 
 as well as via Kong,
 
-$ curl http://172.20.11.222:8000/services/v4/SharedList/query/ContentsByName?name=test
+$ curl http://172.20.11.222:8000/radiology/SharedList/query/ContentsByName?name=test
 
 
-http://172.20.11.222:8000/services/v4/TCIA/query/getImage ⟿ http://172.20.11.223:9099/services/v4/TCIA/query/getImage
-
+http://172.20.11.222:8000/radiology/TCIA/query/getImage ⟿ http://172.20.11.223:9099/services/v4/TCIA/query/getImage
 
 
 # Alternative Approach with Host headers
