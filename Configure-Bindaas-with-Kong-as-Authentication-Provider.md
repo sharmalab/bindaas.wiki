@@ -88,7 +88,7 @@ $ curl -i -X POST --url http://localhost:8001/services/ --data 'name=contentsByN
 
 ### Add a Route for the Service
 
-$ curl -i -X POST --url http://localhost:8001/services/contentsByName/routes --data 'paths=/radiology/ContentsByName'
+$ curl -i -X POST --url http://localhost:8001/services/contentsByName/routes --data 'paths=/radiology/getSharedList'
 
 
 ### Repeat for all the services
