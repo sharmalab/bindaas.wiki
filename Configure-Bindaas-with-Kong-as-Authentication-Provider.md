@@ -110,7 +110,7 @@ $ curl http://172.20.11.223:9099/services/v4/SharedList/query/ContentsByName?nam
 
 as well as via Kong,
 
-$ curl http://172.20.11.222:8000/radiology/ContentsByName/?name=test
+$ curl http://172.20.11.222:8000/radiology/getSharedList/?name=test
 
 [{"SERIES_INSTANCE_UID":"1.3.6.1.4.1.9328.50.50.131638054339500252579667761647125855321"},{"SERIES_INSTANCE_UID":"1.3.6.1.4.1.14519.5.2.1.5099.8010.309478555369641943686270918660"}]
 
