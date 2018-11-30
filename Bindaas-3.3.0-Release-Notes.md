@@ -3,12 +3,12 @@ Bindaas 3.3.0 is a Bindaas major release. It provides a set of bug fixes and inc
 [Access the Release: Binary and the source code archives](https://github.com/sharmalab/bindaas/releases/tag/v3.3.0).
 
 # What is new in this release
-## 1. Removal of embedded Jars
+## 1. Removal of Embedded Jars
 
 Previously, several jars were embedded directly into the Bindaas source code. This made the source code of Bindaas to be enormous. Precisely, the .tar.gz of source had a size of 107.8 MB precisely. Now it is reduced to 1.3 MB. Just 1.21% of its previous size.
 
 
-## 2. Alpine-based optimized Docker images
+## 2. Alpine-based Optimized Docker Images
 
 The Docker image has become small too, from the previous size of 457 MB to 329 MB, by switching to Alpine from Ubuntu. The Docker images also run as non-sudo using the shadow bundles along with Alpine.
 
@@ -17,6 +17,6 @@ The Docker image has become small too, from the previous size of 457 MB to 329 M
 
 The Maven ecosystem is optimized to avoid intermediate files hanging after the build. With better structuring of dependencies, maintaining and updating the dependencies is improved.
 
-## 4. Updated dependencies
+## 4. Updated Dependencies
 
 Several dependencies have been updated during this process.
