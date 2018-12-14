@@ -10,6 +10,8 @@ Then, copy the h2 database to your host:
 
 **$ docker cp [CONTAINER ID]:/root/bindaas/bin/bindaas.h2.db bindaas.h2.db**
 
+For example,
+
 **$ docker cp 332e:/root/bindaas/bin/bindaas.h2.db bindaas.h2.db**
 
 The above command will copy the h2 database to your current directory.
