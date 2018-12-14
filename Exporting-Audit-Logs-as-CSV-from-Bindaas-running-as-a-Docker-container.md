@@ -3,9 +3,12 @@ First, find the container name of the bindaas instance:
 **$ docker ps**
 
 _CONTAINER ID        IMAGE                     COMMAND             CREATED             STATUS              PORTS                                            NAMES_
+
 _332e0e1ebb63        pradeeban/bindaas:3.3.1   "sh run.sh"         5 minutes ago       Up 5 minutes        0.0.0.0:8080->8080/tcp, 0.0.0.0:9099->9099/tcp   bindaas-public_
 
 Then, copy the h2 database to your host:
+
+**$ docker cp [CONTAINER ID]:/root/bindaas/bin/bindaas.h2.db bindaas.h2.db**
 
 **$ docker cp 332e:/root/bindaas/bin/bindaas.h2.db bindaas.h2.db**
 
