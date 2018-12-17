@@ -19,7 +19,7 @@ The above command will copy the h2 database to your current directory.
 
 Now move it to the bin directory of a fresh Bindaas installation in the host. 
 
-You may choose to perform this action on another computer. Otherwise, you will probably need to stop the Bindaas container instance to to avoid port conflicts (unless you want to perform modifications to the Bindaas execution to start on different ports instead of 8080 and 9099).
+You may choose to perform this action on another computer. Otherwise, you will probably need to stop the Bindaas container instance to avoid port conflicts (unless you want to perform modifications to the Bindaas execution to start on different ports instead of 8080 and 9099).
 
 
 Start the Bindaas instance in the host with the -console command, as below:
