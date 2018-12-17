@@ -55,7 +55,7 @@ _332e0e1ebb63        pradeeban/bindaas:3.3.4   "sh run.sh"         5 minutes ago
 
 Then, log in to that Docker instance:
 
-$ sudo docker exec -i -t 332e /bin/sh
+**$ sudo docker exec -i -t 332e /bin/sh**
 
 
 Find and kill the Bindaas process ID inside the container.
