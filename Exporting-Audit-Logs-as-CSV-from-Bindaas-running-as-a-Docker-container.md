@@ -1,10 +1,16 @@
+We can export the audit logs from Bindaas running in a Docker container in 2 different ways. 
+
+# Option 1: Without having to stop/restart the running Bindaas container instance
+
+This option works if you have access to another running Bindaas instance in the same server or another location.
+
 First, find the container name of the bindaas instance:
 
 **$ docker ps**
 
 _CONTAINER ID        IMAGE                     COMMAND             CREATED             STATUS              PORTS                                            NAMES_
 
-_332e0e1ebb63        pradeeban/bindaas:3.3.1   "sh run.sh"         5 minutes ago       Up 5 minutes        0.0.0.0:8080->8080/tcp, 0.0.0.0:9099->9099/tcp   bindaas-public_
+_332e0e1ebb63        pradeeban/bindaas:3.3.4   "sh run.sh"         5 minutes ago       Up 5 minutes        0.0.0.0:8080->8080/tcp, 0.0.0.0:9099->9099/tcp   bindaas-public_
 
 Then, copy the h2 database to your host:
 
@@ -31,3 +37,44 @@ From the Bindaas osgi console, enter the below command
 **bindaas:audit:dump**
 
 This will leave bindaas.log.csv in your bindaas/bin directory.
+
+
+
+
+# Option 2: If the running Bindaas container instance can be stopped and started again shortly.
+
+This option works if a little down-time is tolerated for the Bindaas instance.
+
+First, find the container name of the bindaas instance:
+
+**$ docker ps**
+
+_CONTAINER ID        IMAGE                     COMMAND             CREATED             STATUS              PORTS                                            NAMES_
+
+_332e0e1ebb63        pradeeban/bindaas:3.3.4   "sh run.sh"         5 minutes ago       Up 5 minutes        0.0.0.0:8080->8080/tcp, 0.0.0.0:9099->9099/tcp   bindaas-public_
+
+Then, log in to that Docker instance:
+
+$ sudo docker exec -i -t 332e /bin/sh
+
+
+Find and kill the Bindaas process ID inside the container.
+
+$ ps
+PID   USER     TIME  COMMAND
+    1 bindaas   0:00 sh run.sh
+    8 bindaas   0:32 java -jar -Dpid=BINDAAS_INSTANCE org.eclipse.osgi_3.10.100.v20150529-1857.jar
+   93 bindaas   0:00 /bin/sh
+  101 bindaas   0:00 ps
+/root/bindaas/bin $ kill 8
+
+
+Now start Bindaas with the -console flag from inside the container instance:
+$ java -jar -Dpid=BINDAAS_INSTANCE org.eclipse.osgi_3.10.100.v20150529-1857.jar
+
+
+From the Bindaas osgi console, enter the below command
+
+**bindaas:audit:dump**
+
+This will leave bindaas.log.csv in the directory in the host that has been mapped as a volume for /root/bindaas/bin in the container instance.
