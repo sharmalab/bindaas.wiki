@@ -72,7 +72,8 @@ _PID   USER     TIME  COMMAND_
 
 
 Now start Bindaas with the -console flag from inside the container instance:
-$ java -jar -Dpid=BINDAAS_INSTANCE org.eclipse.osgi_3.10.100.v20150529-1857.jar
+
+**$ java -jar -Dpid=BINDAAS_INSTANCE org.eclipse.osgi_3.10.100.v20150529-1857.jar**
 
 
 From the Bindaas osgi console, enter the below command
