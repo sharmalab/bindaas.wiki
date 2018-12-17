@@ -60,13 +60,15 @@ Then, log in to that Docker instance:
 
 Find and kill the Bindaas process ID inside the container.
 
-$ ps
-PID   USER     TIME  COMMAND
-    1 bindaas   0:00 sh run.sh
-    8 bindaas   0:32 java -jar -Dpid=BINDAAS_INSTANCE org.eclipse.osgi_3.10.100.v20150529-1857.jar
-   93 bindaas   0:00 /bin/sh
-  101 bindaas   0:00 ps
-/root/bindaas/bin $ kill 8
+**$ ps**
+
+_PID   USER     TIME  COMMAND_
+    _1 bindaas   0:00 sh run.sh_
+    _8 bindaas   0:32 java -jar -Dpid=BINDAAS_INSTANCE org.eclipse.osgi_3.10.100.v20150529-1857.jar_
+   _93 bindaas   0:00 /bin/sh_
+  _101 bindaas   0:00 ps_
+
+**/root/bindaas/bin $ kill 8**
 
 
 Now start Bindaas with the -console flag from inside the container instance:
