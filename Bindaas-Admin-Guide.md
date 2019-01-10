@@ -28,7 +28,7 @@ i) Pass the new port as an argument:
 
 java -Dorg.osgi.service.http.port=8082 -Djava.net.preferIPv4Stack=true -Dpid=BINDAAS_INSTANCE -Xmx1024m -jar org.eclipse.osgi_3.8.2.v20130124-134944.jar -console
 
-ii) Change the below line in bin/config.ini from 8080 to something else:
+ii) Change the below line in bin/configuration/config.ini from 8080 to something else:
 
 org.osgi.service.http.port=8081
 
