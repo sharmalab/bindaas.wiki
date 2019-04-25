@@ -22,3 +22,5 @@ A sample output:
 
 
 The progress on this development has been listed under https://github.com/sharmalab/bindaas/issues/19.
+
+In order to update or query a mongo document based on a dictionary (json), simply don't use the quotes around the variable, e.g. `"update": {$set: { 'fields' : $fields$ }},` instead of something like `"update": {$set: { 'fields' : parse('$fields$') }},`
